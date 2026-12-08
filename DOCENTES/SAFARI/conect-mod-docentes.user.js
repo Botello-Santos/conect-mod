@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CONECT Mod Docentes - Captura desde Excel
 // @namespace    https://purisima.tecnm.mx/conect_docentes/
-// @version      1.4.0
+// @version      1.4.1
 // @description  Rediseño del portal CONECT de docentes del ITSPR (modo oscuro, horario visual, grupos) y captura de calificaciones desde Excel. Todo se procesa localmente.
 // @author       Equipo CONECT Mod
 // @match        https://purisima.tecnm.mx/conect_docentes/*
@@ -1970,14 +1970,32 @@ html.cdoc-mod body.cdoc-captura input[type=reset]{background:transparent!importa
       window.CMODAndroid.postMessage(JSON.stringify({ tipo: 'descargar', nombre, mime: MIME_XLSX, base64: bytesABase64(bytes) }));
       return;
     }
-    const url = URL.createObjectURL(new Blob([bytes], { type: MIME_XLSX }));
+    // Firefox: un blob: creado por el content script pertenece a la extensión y la página no
+    // puede descargarlo. Se crea con el Blob/URL de la propia página (wrappedJSObject + cloneInto).
+    // Si eso no está disponible o falla, se usa un data: URL.
+    let url = null;
+    let revocar = () => {};
+    try {
+      const pagina = window.wrappedJSObject;
+      if (pagina && typeof cloneInto === 'function') {
+        const blob = new pagina.Blob(cloneInto([bytes], window), cloneInto({ type: MIME_XLSX }, window));
+        url = pagina.URL.createObjectURL(blob);
+        revocar = () => pagina.URL.revokeObjectURL(url);
+      } else {
+        url = URL.createObjectURL(new Blob([bytes], { type: MIME_XLSX }));
+        revocar = () => URL.revokeObjectURL(url);
+      }
+    } catch (err) {
+      console.warn('[CONECT Mod Docentes] Descarga con data: URL:', err);
+      url = 'data:' + MIME_XLSX + ';base64,' + bytesABase64(bytes);
+    }
     const a = document.createElement('a');
     a.href = url;
     a.download = nombre;
     a.style.display = 'none';
     document.body.appendChild(a);
     a.click();
-    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 2000);
+    setTimeout(() => { revocar(); a.remove(); }, 5000);
   }
 
   function nombrePlantilla(modelo, sufijo) {
@@ -2154,7 +2172,9 @@ html.cdoc-mod body.cdoc-captura input[type=reset]{background:transparent!importa
   }
 
   async function leerDetalleGrupo(clave) {
-    const r = await fetch('cat_detmaterias.asp' + location.search, { credentials: 'include' });
+    // En Firefox, content.fetch hace la petición como la página (con su sesión); en Chrome, fetch normal
+    const pedir = (typeof content !== 'undefined' && content && typeof content.fetch === 'function') ? content.fetch.bind(content) : fetch;
+    const r = await pedir(new URL('cat_detmaterias.asp' + location.search, location.href).href, { credentials: 'include' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const html = new TextDecoder('windows-1252').decode(await r.arrayBuffer());
     return parsearDetalle(html, clave);
