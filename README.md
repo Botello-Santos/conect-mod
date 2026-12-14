@@ -53,9 +53,11 @@ La lógica del portal está documentada en [DOCENTES/LOGICA_PORTAL_DOCENTES.md](
 ### Compilar
 
 ```bash
-cd DOCENTES
-python build.py
+cd DOCENTES && python build.py      # docentes
+cd ESTUDIANTES && python build.py   # alumnos
 ```
+
+Cada versión se lee del propio código (`const VERSION = '...'`). La primera vez que se abre el portal con una versión nueva aparece la ventana *Tu Mod se actualizó* con lo nuevo y lo corregido.
 
 Genera los paquetes de Chrome, Firefox y Safari a partir de `DOCENTES/src/` (`conect-docentes-diseno.js` = rediseño, `conect-docentes.js` = captura desde Excel).
 

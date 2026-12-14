@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CONECT Mod - Portal Escolar ITSPR
 // @namespace    https://purisima.tecnm.mx/conect/
-// @version      1.3.1
+// @version      1.4.0
 // @description  Rediseño moderno, responsivo y con modo oscuro para el portal CONECT del ITS de Purísima del Rincón. Todo se procesa localmente en tu navegador.
 // @author       Equipo CONECT Mod
 // @match        https://purisima.tecnm.mx/conect/*
@@ -11,14 +11,15 @@
 // @require      https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js
 // ==/UserScript==
 
+/* CONECT Mod (no oficial) - versión extensión. Código fuente: src/ */
+
 /*
  * Notas sobre los metadatos
  * - Sin @noframes: Tampermonkey ejecuta el script en la página raíz y en cada
  *   iframe del portal (#fraizq, #fracontenido y los iframes anidados).
- * - Sin @grant (Tampermonkey asume "none") e @inject-into page (Userscripts
- *   para Safari en iPhone/iPad y Violentmonkey): el script corre en el
- *   contexto de la página. Así los frames (mismo origen) se comunican con la
- *   ventana superior mediante window.top.CMOD sin APIs especiales.
+ * - @grant none: el script corre en el contexto de la página. Así los frames
+ *   (mismo origen) pueden comunicarse con la ventana superior mediante
+ *   window.top.CMOD sin APIs especiales.
  * - Única conexión externa: CDN de librerías (jsDelivr y Google Fonts).
  */
 
@@ -990,13 +991,48 @@ html.cm-activo .cm-calc-supuesto strong { color: var(--cm-texto); }
   html.cm-activo .cm-horario-detalle, html.cm-activo .cm-ahora { display: none !important; }
   @page { margin: 14mm 12mm; }
 }
+
+/* Color de acento (opciones) */
+html.cm-activo .cm-op-muestras { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+html.cm-activo .cm-op-muestra { width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 2px solid var(--cm-superficie); background: var(--m); box-shadow: 0 0 0 1px var(--cm-borde); padding: 0; cursor: pointer; }
+html.cm-activo .cm-op-muestra[aria-checked="true"] { box-shadow: 0 0 0 2px var(--cm-texto); }
+html.cm-activo .cm-op-libre { width: 1.9rem; height: 1.9rem; border: 1px solid var(--cm-borde); border-radius: .5rem; padding: 1px; background: var(--cm-superficie); cursor: pointer; }
+/* Ventana de novedades */
+.cm-novedades { position: fixed; right: 20px; bottom: 20px; width: min(400px, calc(100vw - 32px)); max-height: calc(100vh - 40px); display: flex; flex-direction: column;
+  background: var(--cm-superficie, #fff); color: var(--cm-texto, #1a2433); border: 1px solid var(--cm-borde, #dfe5ee); border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(16, 24, 40, .28); z-index: 2147483000; transform: translateX(calc(100% + 40px)); opacity: 0;
+  transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .3s; font: 14px/1.5 var(--cm-fuente, system-ui, sans-serif); }
+.cm-novedades.cm-nov-visible { transform: none; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .cm-novedades { transition: opacity .2s; transform: none; } }
+.cm-nov-cab { display: flex; gap: 12px; align-items: flex-start; padding: 16px 16px 12px; color: #fff; border-radius: 15px 15px 0 0;
+  background: linear-gradient(135deg, var(--cm-primario, #1b396a), var(--cm-primario-hover, #132a4f)); }
+.cm-nov-ic { flex: none; width: 40px; height: 40px; border-radius: 12px; background: rgba(255, 255, 255, .18); display: grid; place-items: center; font-size: 1.25rem; }
+.cm-nov-tit { flex: 1; }
+.cm-nov-tit strong { display: block; font-size: 17px; line-height: 1.25; }
+.cm-nov-tit span { display: block; font-size: 13px; opacity: .9; }
+.cm-nov-x { border: 0; background: rgba(255, 255, 255, .15); color: #fff; border-radius: 8px; width: 32px; height: 32px; display: grid; place-items: center; cursor: pointer; padding: 0; }
+.cm-nov-cuerpo { padding: 12px 18px; overflow: auto; }
+.cm-nov-cuerpo h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; margin: 12px 0 4px; color: var(--cm-texto-suave, #4b5768); }
+.cm-nov-lista { margin: 0; padding-left: 20px; }
+.cm-nov-lista li { margin: 5px 0; font-size: 13.5px; }
+.cm-nov-nuevo li::marker { content: '\2728  '; }
+.cm-nov-corregido li::marker { content: '\2714  '; color: var(--cm-exito, #17784a); }
+.cm-nov-pie { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 18px 16px; border-top: 1px solid var(--cm-borde, #dfe5ee); }
+.cm-nov-pie a { font-size: 13px; }
+/* Gráfica de promedios: líneas de referencia */
+html.cm-activo .cm-svg-general { stroke: var(--cm-primario); stroke-width: 1.5; stroke-dasharray: 6 4; }
+html.cm-activo .cm-svg-general-txt { fill: var(--cm-primario); font-size: .7rem; font-weight: 700; font-family: var(--cm-fuente); }
+html[data-bs-theme="dark"].cm-activo .cm-svg-general, html[data-bs-theme="dark"].cm-activo .cm-svg-general-txt { stroke: var(--cm-enlace); fill: var(--cm-enlace); }
+html[data-bs-theme="dark"].cm-activo .cm-svg-general-txt { stroke: none; }
+html.cm-activo .cm-svg-minima { stroke: var(--cm-peligro); stroke-width: 1.25; stroke-dasharray: 3 4; opacity: .85; }
+html.cm-activo .cm-svg-minima-txt { fill: var(--cm-peligro); font-size: .68rem; font-weight: 600; font-family: var(--cm-fuente); }
 `;
 
 /* ==========================================================================
    NÚCLEO: configuración, utilidades, tema, reversión segura y atajos
    ========================================================================== */
 
-const VERSION = '1.3.0';
+const VERSION = '1.4.0';
 const PREFIJO_LOG = '[CONECT Mod]';
 
 /* Hojas de estilo por CDN (únicas peticiones a servidores externos) */
@@ -1018,7 +1054,9 @@ const PREF = {
   teclado: 'cmod.restaurarTeclado',   // '1' | '0' (quita el bloqueo onkeydown del portal)
   menuOriginal: 'cmod.menuOriginal',  // '1' | '0' (muestra también el menú de imágenes)
   minutosSesion: 'cmod.minutosSesion', // número, duración estimada de la sesión
-  escala: 'cmod.escala'               // tamaño del texto: 0.875 a 1.5
+  escala: 'cmod.escala',              // tamaño del texto: 0.875 a 1.5
+  acento: 'cmod.acento',              // color de acento: 'tecnm' | 'guinda' | ... | '#rrggbb' (compartido con docentes)
+  novedades: 'cmod.estudiantes.novedades' // última versión cuyas novedades ya se mostraron
 };
 
 function leerPref(clave, porDefecto) {
@@ -1277,6 +1315,7 @@ function temaEfectivo() {
 function aplicarTema() {
   document.documentElement.setAttribute('data-bs-theme', temaEfectivo());
   document.dispatchEvent(new CustomEvent('cmod:tema'));
+  aplicarAcento();
   // En la app de Android, la barra de estado toma el color del tema
   if (ES_TOP) avisarApp({ tipo: 'tema', valor: temaEfectivo() });
 }
@@ -1285,6 +1324,97 @@ function suavizarCambioTema() {
   raiz.classList.add('cm-cambiando-tema');
   clearTimeout(suavizarCambioTema.t);
   suavizarCambioTema.t = setTimeout(() => raiz.classList.remove('cm-cambiando-tema'), 400);
+}
+/* --------------------------------------------------------------------------
+   Color de acento (opcional, compartido con la versión de docentes)
+   -------------------------------------------------------------------------- */
+const ACENTOS = {
+  tecnm: { nombre: 'Azul TecNM', claro: '#1b396a', oscuro: '#3a64aa' },
+  guinda: { nombre: 'Guinda', claro: '#8a2036', oscuro: '#b4455c' },
+  verde: { nombre: 'Verde', claro: '#17663f', oscuro: '#2f8a5c' },
+  morado: { nombre: 'Morado', claro: '#5b3a8c', oscuro: '#7d5bb5' },
+  naranja: { nombre: 'Naranja', claro: '#9a4a0c', oscuro: '#c06a2a' },
+  turquesa: { nombre: 'Turquesa', claro: '#0f6b78', oscuro: '#2a8d9b' }
+};
+const hexARgb = (h) => { const m = /^#?([0-9a-f]{6})$/i.exec(h || ''); if (!m) return null; const n = parseInt(m[1], 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+const rgbAHex = (c) => '#' + c.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+const mezclar = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+function luminanciaRgb(c) {
+  const l = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+  return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2];
+}
+function colorAcento() {
+  const pref = leerPref(PREF.acento, 'tecnm');
+  const oscuro = temaEfectivo() === 'dark';
+  if (ACENTOS[pref]) return pref === 'tecnm' ? null : hexARgb(oscuro ? ACENTOS[pref].oscuro : ACENTOS[pref].claro);
+  let c = hexARgb(pref);
+  if (!c) return null;
+  // Color libre: se oscurece hasta que el texto blanco encima se lea bien (4.5:1)
+  for (let k = 0; k < 20 && 1.05 / (luminanciaRgb(c) + 0.05) < 4.5; k++) c = mezclar(c, [0, 0, 0], 0.08);
+  if (oscuro) c = mezclar(c, [255, 255, 255], 0.12);
+  return c;
+}
+function aplicarAcento() {
+  const raiz = document.documentElement;
+  const vars = ['--cm-primario', '--cm-primario-rgb', '--cm-primario-hover', '--cm-primario-suave', '--cm-enlace', '--cm-enlace-rgb', '--cm-foco-rgb'];
+  const c = colorAcento();
+  if (!c) { vars.forEach((v) => raiz.style.removeProperty(v)); return; }
+  const oscuro = temaEfectivo() === 'dark';
+  const enlace = oscuro ? mezclar(c, [255, 255, 255], 0.45) : c;
+  const valores = {
+    '--cm-primario': rgbAHex(c),
+    '--cm-primario-rgb': c.map(Math.round).join(', '),
+    '--cm-primario-hover': rgbAHex(oscuro ? mezclar(c, [255, 255, 255], 0.12) : mezclar(c, [0, 0, 0], 0.18)),
+    '--cm-primario-suave': rgbAHex(oscuro ? mezclar(c, [21, 29, 41], 0.72) : mezclar(c, [255, 255, 255], 0.88)),
+    '--cm-enlace': rgbAHex(enlace),
+    '--cm-enlace-rgb': enlace.map(Math.round).join(', '),
+    '--cm-foco-rgb': enlace.map(Math.round).join(', ')
+  };
+  Object.entries(valores).forEach(([k, v]) => raiz.style.setProperty(k, v));
+}
+
+/* --------------------------------------------------------------------------
+   Ventana "Tu Mod se actualizó": solo la primera vez que se abre el portal
+   con una versión nueva (preferencia cmod.estudiantes.novedades).
+   -------------------------------------------------------------------------- */
+const NOVEDADES = {
+  nuevo: [
+    'Color de acento personalizado: elige el color del portal en Opciones (icono de controles, arriba a la derecha).',
+    'Gráfica de promedios más completa: línea del promedio general, línea de la mínima aprobatoria (70) y barras con degradado.',
+    'Esta ventana: cada vez que el mod se actualice te contará qué cambió.'
+  ],
+  corregido: [
+    'Los paquetes para Chrome, Firefox y Safari ahora se generan desde el mismo código, con nombre y versión consistentes.'
+  ]
+};
+function mostrarNovedades() {
+  if (document.querySelector('.cm-novedades')) return;
+  const lista = (items, clase) => `<ul class="cm-nov-lista ${clase}">${items.map((t) => `<li>${t}</li>`).join('')}</ul>`;
+  const caja = el('aside', { class: 'cm-novedades', role: 'dialog', 'aria-label': 'Novedades de CONECT Mod', html: `
+    <div class="cm-nov-cab">
+      <span class="cm-nov-ic" aria-hidden="true"><i class="bi bi-stars"></i></span>
+      <div class="cm-nov-tit"><strong>Tu Mod se actualizó</strong><span>y tiene funciones nuevas que nos gustaría que revises</span></div>
+      <button type="button" class="cm-nov-x" aria-label="Cerrar"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </div>
+    <div class="cm-nov-cuerpo">
+      <span class="badge rounded-pill text-bg-success">Versión ${VERSION}</span>
+      <h3>Nuevo</h3>${lista(NOVEDADES.nuevo, 'cm-nov-nuevo')}
+      ${NOVEDADES.corregido.length ? `<h3>Corregido</h3>${lista(NOVEDADES.corregido, 'cm-nov-corregido')}` : ''}
+    </div>
+    <div class="cm-nov-pie">
+      <a href="https://github.com/Botello-Santos/conect-mod/releases" target="_blank" rel="noopener">Ver todos los cambios</a>
+      <button type="button" class="btn btn-primary btn-sm cm-nov-ok">Entendido</button>
+    </div>` });
+  const cerrar = () => { caja.classList.remove('cm-nov-visible'); setTimeout(() => caja.remove(), 450); };
+  caja.querySelector('.cm-nov-x').addEventListener('click', cerrar);
+  caja.querySelector('.cm-nov-ok').addEventListener('click', cerrar);
+  document.documentElement.appendChild(caja);
+  requestAnimationFrame(() => requestAnimationFrame(() => caja.classList.add('cm-nov-visible')));
+}
+function novedadesSiHayVersionNueva() {
+  if (leerPref(PREF.novedades, '') === VERSION) return;
+  guardarPref(PREF.novedades, VERSION);
+  setTimeout(mostrarNovedades, 1200);
 }
 function alternarTema() {
   suavizarCambioTema();
@@ -1316,6 +1446,7 @@ function instalarSincronizacionTema() {
   escuchar(window, 'storage', (e) => {
     if (e.key === PREF.tema) { suavizarCambioTema(); aplicarTema(); }
     if (e.key === PREF.escala) aplicarEscala();
+    if (e.key === PREF.acento) aplicarAcento();
   });
   try {
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
@@ -1583,17 +1714,36 @@ function graficaSemestres(contenedor, semestres) {
     }
     const banda = w / semestres.length;
     const anchoBarra = Math.min(64, banda * 0.5);
+    // Degradado del color de acento para las barras
+    const idGrad = 'cmGradSem' + Math.random().toString(36).slice(2, 8);
+    const defs = svgEl('defs');
+    const grad = svgEl('linearGradient', { id: idGrad, x1: 0, y1: 0, x2: 0, y2: 1 });
+    grad.append(svgEl('stop', { offset: '0%', style: 'stop-color: var(--cm-primario); stop-opacity: 1' }));
+    grad.append(svgEl('stop', { offset: '100%', style: 'stop-color: var(--cm-primario); stop-opacity: .55' }));
+    defs.append(grad);
+    svg.append(defs);
     semestres.forEach((s, i) => {
       const cx = m.l + banda * i + banda / 2;
       const yTope = y(s.promedio);
       const grupo = svgEl('g', { class: 'cm-svg-barra', tabindex: '0', style: `--cm-i:${i}` });
       grupo.append(svgEl('title', {}, `${s.etiqueta} (${s.periodo}): promedio ${formatoNum(s.promedio)}, ${s.materias} materias`));
-      grupo.append(svgEl('rect', { x: cx - anchoBarra / 2, y: yTope, width: anchoBarra, height: Math.max(0, m.t + h - yTope), rx: 6 }));
+      grupo.append(svgEl('rect', { x: cx - anchoBarra / 2, y: yTope, width: anchoBarra, height: Math.max(0, m.t + h - yTope), rx: 6, style: `fill: url(#${idGrad})` }));
       grupo.append(svgEl('text', { class: 'cm-svg-valor', x: cx, y: yTope - 8, 'text-anchor': 'middle' }, formatoNum(s.promedio)));
       grupo.append(svgEl('text', { class: 'cm-svg-etiqueta', x: cx, y: alto - 26 * f, 'text-anchor': 'middle' }, s.etiqueta));
       grupo.append(svgEl('text', { class: 'cm-svg-eje', x: cx, y: alto - 10 * f, 'text-anchor': 'middle' }, s.periodo));
       svg.append(grupo);
     });
+    // Líneas de referencia: mínima aprobatoria (70) y promedio general ponderado por materias
+    if (minimo < 70) {
+      svg.append(svgEl('line', { class: 'cm-svg-minima', x1: m.l, x2: ancho - m.r, y1: y(70), y2: y(70) }));
+      svg.append(svgEl('text', { class: 'cm-svg-minima-txt', x: m.l + 4, y: y(70) + 12 }, 'mínima 70'));
+    }
+    const totalMaterias = semestres.reduce((a, s) => a + (s.materias || 1), 0);
+    const general = semestres.reduce((a, s) => a + s.promedio * (s.materias || 1), 0) / (totalMaterias || 1);
+    if (semestres.length > 1 && Number.isFinite(general)) {
+      svg.append(svgEl('line', { class: 'cm-svg-general', x1: m.l, x2: ancho - m.r, y1: y(general), y2: y(general) }));
+      svg.append(svgEl('text', { class: 'cm-svg-general-txt', x: ancho - m.r, y: y(general) - 5, 'text-anchor': 'end' }, `General ${formatoNum(general)}`));
+    }
     contenedor.replaceChildren(svg);
     primera = false;
   };
@@ -1800,6 +1950,11 @@ function moduloShell() {
               </div>
             </div>
             <div class="mx-2 my-2">
+              <div class="form-label small mb-1" id="cmAcentoEtiqueta">Color de acento</div>
+              <div class="cm-op-muestras" id="cmAcentos" role="radiogroup" aria-labelledby="cmAcentoEtiqueta"></div>
+              <button type="button" class="btn btn-link btn-sm p-0 mt-1" id="cmAcentoOriginal">Restablecer el color original</button>
+            </div>
+            <div class="mx-2 my-2">
               <label class="form-label small mb-1" for="cmOpMinutos">Aviso de inactividad de la sesión</label>
               <select class="form-select form-select-sm" id="cmOpMinutos">
                 <option value="10">A los 10 minutos</option>
@@ -1812,6 +1967,7 @@ function moduloShell() {
             <hr class="dropdown-divider">
             <button class="dropdown-item rounded small" type="button" id="cmDiagnostico"><i class="bi bi-clipboard-pulse me-2" aria-hidden="true"></i>Diagnóstico del menú</button>
             <button class="dropdown-item rounded small" type="button" id="cmVerAtajos"><i class="bi bi-keyboard me-2" aria-hidden="true"></i>Atajos de teclado</button>
+            <button class="dropdown-item rounded small" type="button" id="cmVerNovedades"><i class="bi bi-stars me-2" aria-hidden="true"></i>Novedades de esta versión</button>
             <button class="dropdown-item rounded small cm-nav-salir" type="button" id="cmDesactivar"><i class="bi bi-power me-2" aria-hidden="true"></i>Desactivar el mod</button>
             <div class="small text-body-secondary px-2 pt-2">Versión ${VERSION}</div>
           </div>
@@ -2003,6 +2159,25 @@ function moduloShell() {
   opTeclado.checked = leerPref(PREF.teclado, '1') === '1';
   opMenuOriginal.checked = leerPref(PREF.menuOriginal, '0') === '1';
   opMinutos.value = leerPref(PREF.minutosSesion, '20');
+  // Color de acento
+  const zonaAcentos = $('#cmAcentos');
+  const marcarAcento = (v) => zonaAcentos.querySelectorAll('.cm-op-muestra').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.v === v)));
+  const elegirAcento = (v) => { guardarPref(PREF.acento, v); aplicarAcento(); marcarAcento(v); };
+  Object.entries(ACENTOS).forEach(([k, a]) => {
+    const b = el('button', { type: 'button', class: 'cm-op-muestra', role: 'radio', title: a.nombre, 'aria-label': a.nombre });
+    b.dataset.v = k;
+    b.style.setProperty('--m', a.claro);
+    b.addEventListener('click', () => elegirAcento(k));
+    zonaAcentos.append(b);
+  });
+  const acentoActual = leerPref(PREF.acento, 'tecnm');
+  const libre = el('input', { type: 'color', class: 'cm-op-libre', title: 'Otro color', 'aria-label': 'Otro color' });
+  libre.value = hexARgb(acentoActual) ? acentoActual : '#1b396a';
+  libre.addEventListener('input', () => elegirAcento(libre.value));
+  zonaAcentos.append(libre);
+  marcarAcento(acentoActual);
+  $('#cmAcentoOriginal').addEventListener('click', () => elegirAcento('tecnm'));
+  $('#cmVerNovedades').addEventListener('click', mostrarNovedades);
   if (opMenuOriginal.checked) cuerpo.classList.add('cm-menu-original');
   registrar(() => cuerpo.classList.remove('cm-menu-original'));
 
@@ -4354,6 +4529,7 @@ function iniciar() {
     window.__cmodRevertir = revertir;
     registrar(() => { delete window.__cmodRevertir; });
     modulo.fn();
+    if (ES_TOP && modulo.nombre === 'shell') novedadesSiHayVersionNueva();
   });
 }
 

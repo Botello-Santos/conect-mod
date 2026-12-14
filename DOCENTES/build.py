@@ -9,11 +9,14 @@ Salida (igual que la versión de estudiantes):
 """
 import json
 import pathlib
+import re
 import zipfile
 
-VERSION = "1.4.1"
+
 RAIZ = pathlib.Path(__file__).resolve().parent
 SRC = RAIZ / "src"
+# La versión se lee de `const VERSION = '...'` en src/conect-docentes-diseno.js
+VERSION = re.search(r"const VERSION = '([\d.]+)'", (SRC / "conect-docentes-diseno.js").read_text(encoding="utf-8")).group(1)
 SHEETJS_VERSION = "0.18.5"
 
 COMUN = {

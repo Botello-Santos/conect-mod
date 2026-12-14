@@ -102,12 +102,8 @@ def generarInyeccion = { String sabor, Closure<List<String>> fuentes ->
 }
 
 generarInyeccion('estudiantes') {
-    def carpeta = new File(repoRaiz, 'ESTUDIANTES/ANDROID Y CHROME')
-    def zip = carpeta.listFiles().find { it.name.endsWith('.zip') }
-    if (zip == null) throw new GradleException("No se encontró el .zip de estudiantes en $carpeta")
-    def arbol = zipTree(zip)
-    def leer = { String nombre -> arbol.matching { include nombre }.singleFile.getText('UTF-8') }
-    [leer('lib/bootstrap.bundle.min.js'), leer('conect-mod.js')]
+    [new File(repoRaiz, 'ESTUDIANTES/src/lib/bootstrap.bundle.min.js').getText('UTF-8'),
+     new File(repoRaiz, 'ESTUDIANTES/src/conect-mod.js').getText('UTF-8')]
 }
 
 generarInyeccion('docentes') {

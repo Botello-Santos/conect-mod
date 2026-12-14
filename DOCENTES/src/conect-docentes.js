@@ -23,8 +23,9 @@
     window.__cdocActivo = true;
   }
 
-  const RE_CAMPO = /^R(\d+)L(\d+)P(\d+)I(\d+)V(\d+)E(\d+)$/i;
-  const RE_FINAL = /^R(\d+)L(\d+)P(\d+)I(\d+)V(\d+)F$/i;
+  // Captura de parcial: R1L8414P2I15345V35E1 · 2a oportunidad (cat_cap_regu_trad.asp): R1L5281P1I22823V20E2S2042222
+  const RE_CAMPO = /^R(\d+)L(\d+)P(\d+)I(\d+)V(\d+)E(\d+)(?:S\d+)?$/i;
+  const RE_FINAL = /^R(\d+)L(\d+)P(\d+)I(\d+)V(\d+)(?:S\d+)?F$/i;
   const TIEMPO_SESION_MS = 1080000; // 18 min: mismo valor que el autoguardado original
   const VALORES_TEXTO = ['NC', 'NP'];
 
@@ -169,6 +170,12 @@
       const finalInput = $$('input', tr).find(i => RE_FINAL.test(i.name || ''));
       // Ordenar las cajas de la fila igual que los indicadores
       const cajas = indicadores.map(ind => (f.campos.find(c => c.num === ind.num) || {}).input || null);
+      // 2a oportunidad: el portal guarda la calificación de 1a oportunidad en un campo oculto "...O"
+      const originales = cajas.map(c => {
+        if (!c) return null;
+        const o = c.form && c.form.elements.namedItem(c.name + 'O');
+        return o ? evaluarValor(o.value, calMin) : null;
+      });
       alumnos.push({
         fila: f.r,
         inscripcion: f.inscripcion,
@@ -178,6 +185,7 @@
         nombre: texto(celdas[2]),
         tr,
         cajas,
+        originales,
         finalInput
       });
     }
@@ -198,7 +206,9 @@
       alumnos,
       grupo,
       claveGrupo: grupo.split('-')[0].trim(),
-      docente
+      docente,
+      segundaOportunidad: alumnos.some(a => a.originales.some(Boolean)),
+      conservarMayor: true
     };
   }
 
@@ -449,10 +459,16 @@
       const cambios = modelo.indicadores.map((ind, i) => {
         const col = mapa.indicadores[i];
         const caja = al.cajas[i];
-        if (col == null || !caja) return null;
+        if (col == null || !caja || caja.disabled) return null; // deshabilitada: alumno sin derecho a esta captura
         const crudo = reg.celdas[col];
         const ev = evaluarValor(crudo, modelo.calMin);
         if (ev.vacio) return null; // celda vacía: no se toca
+        // 2a oportunidad: si la nueva es menor que la de 1a, se conserva la de 1a (lo pide el portal)
+        const orig = al.originales && al.originales[i];
+        if (ev.ok && modelo.segundaOportunidad && modelo.conservarMayor && orig && orig.ok && !orig.vacio &&
+            !/^N[CP]$/.test(ev.valor) && orig.num > ev.num) {
+          return { i, caja, antes: caja.value, despues: orig.valor, ok: true, num: orig.num, conservada: ev.valor };
+        }
         return { i, caja, antes: caja.value, despues: ev.valor, ok: ev.ok, error: ev.error, num: ev.num };
       });
 
@@ -1461,6 +1477,7 @@
         el('li', {}, [
           el('div', { class: 'cdoc-paso-tit', text: 'Revisa y aplica' }),
           el('div', { class: 'cdoc-nota', text: 'Nada se guarda hasta que presiones Guardar. Las celdas vacías no modifican la calificación actual.' }),
+          modelo.segundaOportunidad ? opcionConservar() : null,
           ui.resumen, ui.vista, ui.acciones
         ])
       ]),
@@ -1469,6 +1486,20 @@
 
     // Ubicar el panel al inicio del formulario
     modelo.form.insertBefore(panel, modelo.form.firstChild);
+
+    /** Solo en la captura de 2a oportunidad: conservar la de 1a si la nueva es menor. */
+    function opcionConservar() {
+      const cb = el('input', { type: 'checkbox', id: 'cdoc-conservar' });
+      cb.checked = modelo.conservarMayor;
+      cb.addEventListener('change', () => { modelo.conservarMayor = cb.checked; actualizarVista(); });
+      return el('label', { class: 'cdoc-conservar', for: 'cdoc-conservar' }, [
+        cb,
+        el('span', {}, [
+          el('b', { text: 'Conservar la calificación de 1ª oportunidad si la de 2ª es menor' }),
+          el('span', { class: 'cdoc-nota', text: ' (así lo pide el portal; se marcan en morado en la vista previa)' })
+        ])
+      ]);
+    }
 
     function avisar(t, tipo) {
       ui.mensaje.textContent = t;
@@ -1642,9 +1673,11 @@
           if (!c) { tr.appendChild(el('td', { class: 'cdoc-sin', text: actual || '·' })); return; }
           if (!c.ok) { tr.appendChild(el('td', { class: 'cdoc-err', title: c.error, text: c.despues || '?' })); return; }
           const cambia = c.despues !== String(c.antes).trim().toUpperCase();
-          tr.appendChild(el('td', { class: cambia ? 'cdoc-nuevo' : '' }, cambia
+          const td = el('td', { class: (cambia ? 'cdoc-nuevo' : '') + (c.conservada != null ? ' cdoc-conservada' : '') }, cambia
             ? [el('s', { text: c.antes || '\u2013' }), ' ', el('b', { text: c.despues })]
-            : c.despues));
+            : c.despues);
+          if (c.conservada != null) td.title = 'En el Excel: ' + c.conservada + '. Se conserva la de 1\u00aa oportunidad (' + c.despues + ') porque es mayor.';
+          tr.appendChild(td);
         });
         const finalAnt = x.al.finalInput ? x.al.finalInput.value : '';
         if (x.reg) {
@@ -1778,6 +1811,12 @@
 .cdoc-asis-resumen{margin:0}
 .cdoc-asis-falta{color:var(--av);font-weight:600}
 .cdoc-aviso-mejorada{border:1px solid var(--p);background:var(--ps);border-radius:10px;padding:10px 12px;font-size:13px}
+.cdoc-conservar{display:flex;gap:8px;align-items:flex-start;margin:6px 0 8px;padding:8px 10px;border:1px solid var(--b);border-radius:8px;background:var(--sup2);font-size:13px;cursor:pointer}
+.cdoc-conservar input{margin-top:3px;accent-color:var(--p)}
+.cdoc-conservada{background:#efe6fb!important}
+html[data-cdoc-tema="dark"] .cdoc-conservada{background:#2b2142!important}
+.cdoc-conservada b{color:#4e2a84!important}
+html[data-cdoc-tema="dark"] .cdoc-conservada b{color:#d4c1f5!important}
 .cdoc-ajuste{font-variant-numeric:tabular-nums;color:var(--ts)}
 .cdoc-extra{color:var(--ok);font-weight:700}
 .cdoc-menos{color:var(--er);font-weight:700}

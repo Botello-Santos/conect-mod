@@ -504,7 +504,7 @@ html.cdoc-cambiando-tema *,html.cdoc-cambiando-tema *::before{transition:backgro
         el('div', {}, [el('b', { text: nombre || 'Docente' }), el('span', { text: 'Sesión iniciada' })])
       ]),
       nav,
-      el('div', { class: 'cdoc-side-pie' }, [botonTema('cdoc-btn-icono', true), salir])
+      el('div', { class: 'cdoc-side-pie' }, [botonTema('cdoc-btn-icono', true), botonOpciones(), salir])
     ]));
     marcar('inicio');
   }
@@ -529,6 +529,7 @@ html.cdoc-cambiando-tema *,html.cdoc-cambiando-tema *::before{transition:backgro
     iframe.className = 'cdoc-marco';
     document.body.classList.add('cdoc-con-marco');
     document.body.append(cab, iframe);
+    programarNovedades();
     try { window.top.document.title = titulo + ' \u00b7 CONECT Docentes'; } catch (e) { /* nada */ }
   }
 
@@ -595,6 +596,7 @@ html.cdoc-cambiando-tema *,html.cdoc-cambiando-tema *::before{transition:backgro
       el('h2', { class: 'cdoc-h2 cdoc-sep', text: 'Accesos rápidos' }),
       el('div', { class: 'cdoc-rejilla-accesos' }, tarjetas)
     ]));
+    programarNovedades();
   }
 
   /* ------------------------------------------------------------------------
@@ -643,35 +645,47 @@ html.cdoc-cambiando-tema *,html.cdoc-cambiando-tema *::before{transition:backgro
       agruparOpciones(sel);
       sel.disabled = false;
       sel.classList.add('cdoc-select');
-      const opcCaptura = Array.from(sel.options).find(o => /^EVALUACI/i.test(normalizar(o.textContent)));
+      // Puede haber varias capturas abiertas a la vez (p. ej. en regularización:
+      // "Evaluación #1 - 2da Oportunidad", "#3 - 1er Oportunidad"...): un botón por cada una.
+      const capturas = Array.from(sel.options).filter(o => /^EVALUACI/i.test(normalizar(o.textContent)));
+      const etiquetaCaptura = o => {
+        const t = o.textContent.trim();
+        const m = /#\s*(\d+)\s*-\s*(\d)\s*(?:er|da|a|ra|do)?/i.exec(t);
+        return m ? 'Parcial ' + m[1] + ' · ' + m[2] + 'ª oport.' : t;
+      };
 
       const botones = el('div', { class: 'cdoc-grupo-acciones' });
-      if (opcCaptura) {
-        const cap = el('button', { type: 'button', class: 'cdoc-btn' });
-        cap.append(icono(IC.captura, 16), el('span', { text: 'Capturar' }));
-        cap.title = opcCaptura.textContent.trim();
-        cap.addEventListener('click', () => { sel.value = opcCaptura.value; enviarGrupo(radio, sel); });
-        botones.appendChild(cap);
+      if (capturas.length) {
+        const fila = el('div', { class: 'cdoc-capturas' });
+        capturas.forEach(o => {
+          const segunda = /2\s*da|2a\s*op/i.test(o.textContent);
+          const cap = el('button', { type: 'button', class: 'cdoc-btn cdoc-btn-captura' + (segunda ? ' cdoc-btn-segunda' : '') });
+          cap.append(icono(IC.captura, 15), el('span', { text: capturas.length > 1 ? etiquetaCaptura(o) : 'Capturar' }));
+          cap.title = 'Capturar: ' + o.textContent.trim();
+          cap.addEventListener('click', () => { sel.value = o.value; enviarGrupo(radio, sel); });
+          fila.appendChild(cap);
+        });
+        botones.appendChild(fila);
       }
       const abrir = el('button', { type: 'button', class: 'cdoc-btn cdoc-btn-sec' });
-      abrir.append(el('span', { text: 'Abrir' }), icono(IC.abrir, 16));
+      abrir.append(el('span', { text: 'Abrir lo seleccionado' }), icono(IC.abrir, 16));
       abrir.addEventListener('click', () => enviarGrupo(radio, sel));
-      botones.appendChild(abrir);
 
       return el('article', { class: 'cdoc-card cdoc-grupo cdoc-tono-' + ((i % 8) + 1) }, [
         el('div', { class: 'cdoc-grupo-cab' }, [
           el('span', { class: 'cdoc-grupo-clave', text: clave }),
-          opcCaptura ? el('span', { class: 'cdoc-chip cdoc-chip-ok', text: 'Captura abierta' }) : null
+          capturas.length ? el('span', { class: 'cdoc-chip cdoc-chip-ok', text: capturas.length > 1 ? capturas.length + ' capturas abiertas' : 'Captura abierta' }) : null
         ]),
         el('h3', { class: 'cdoc-grupo-materia', text: tituloBonito(materia) }),
-        el('label', { class: 'cdoc-etq-mini', text: 'Acción' }),
+        botones,
+        el('label', { class: 'cdoc-etq-mini', text: 'Otras acciones' }),
         sel,
-        botones
+        abrir
       ]);
     }).filter(Boolean);
 
     const contenedor = el('div', { class: 'cdoc-pagina' }, [
-      el('p', { class: 'cdoc-suave', text: 'Elige una acción para cada grupo. "Capturar" abre la captura del parcial vigente.' }),
+      el('p', { class: 'cdoc-suave', text: 'Cada botón abre la captura que indica (parcial y oportunidad). Para consultas y formatos elige la acción y presiona "Abrir lo seleccionado".' }),
       el('div', { class: 'cdoc-rejilla-grupos' }, tarjetas)
     ]);
     form.insertBefore(contenedor, form.firstChild);
@@ -872,6 +886,7 @@ html.cdoc-cambiando-tema *,html.cdoc-cambiando-tema *::before{transition:backgro
           env.parentNode.insertBefore(chips, env);
         }
       }
+      graficasReporte(t, col);
     }
     document.body.classList.add('cdoc-pagina-cuerpo');
   }
@@ -1016,6 +1031,329 @@ html.cdoc-cambiando-tema *,html.cdoc-cambiando-tema *::before{transition:backgro
     if (!texto(document.body)) {
       document.body.appendChild(el('div', { class: 'cdoc-vacio', text: 'No hay información para mostrar por ahora.' }));
     }
+  }
+
+  /* ------------------------------------------------------------------------
+     Versión, novedades y preferencias opcionales
+     ------------------------------------------------------------------------ */
+  const VERSION = '1.5.0';
+  const NOVEDADES = {
+    nuevo: [
+      'En Mis grupos hay un botón por cada captura abierta (por ejemplo "Parcial 1 · 2ª oport." y "Parcial 3 · 1ª oport.").',
+      'El panel de Excel ahora también funciona en la captura de 2ª oportunidad y conserva la calificación de 1ª oportunidad si la nueva es menor, como pide el portal.',
+      'Color de acento personalizado: elige el color del portal en Opciones (\u2699). Se comparte con la versión de alumnos.',
+      'Gráficas en los reportes de calificaciones: distribución por rangos, aprobación y promedio por parcial (se pueden desactivar en Opciones).',
+      'Esta ventana: cada vez que el mod se actualice te contará qué cambió.'
+    ],
+    corregido: [
+      'El botón "Capturar" abría siempre la primera captura de la lista (2ª oportunidad del parcial 1) aunque eligieras otra.',
+      'La captura de 2ª oportunidad no mostraba el panel de Excel.',
+      'Firefox: ya se descargan las plantillas de Excel y se lee bien el horario para la asistencia (v1.4.1).'
+    ]
+  };
+  const PREF_ACENTO = 'cmod.acento';
+  const PREF_GRAFICAS = 'cmod.docentes.graficas';
+  const PREF_NOVEDADES = 'cmod.docentes.novedades';
+  const ACENTOS = {
+    tecnm: { nombre: 'Azul TecNM', claro: '#1b396a', oscuro: '#3a64aa' },
+    guinda: { nombre: 'Guinda', claro: '#8a2036', oscuro: '#b4455c' },
+    verde: { nombre: 'Verde', claro: '#17663f', oscuro: '#2f8a5c' },
+    morado: { nombre: 'Morado', claro: '#5b3a8c', oscuro: '#7d5bb5' },
+    naranja: { nombre: 'Naranja', claro: '#9a4a0c', oscuro: '#c06a2a' },
+    turquesa: { nombre: 'Turquesa', claro: '#0f6b78', oscuro: '#2a8d9b' }
+  };
+
+  const hexARgb = h => { const m = /^#?([0-9a-f]{6})$/i.exec(h || ''); if (!m) return null; const n = parseInt(m[1], 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+  const rgbAHex = c => '#' + c.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+  const mezclar = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+  const luminancia = c => {
+    const l = c.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2];
+  };
+  const contraste = (a, b) => { const x = luminancia(a), y = luminancia(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+
+  /** Color base del acento elegido para el tema actual (null = el original). */
+  function colorAcento() {
+    const pref = leerPref(PREF_ACENTO, 'tecnm');
+    const oscuro = temaEfectivo() === 'dark';
+    if (ACENTOS[pref]) return pref === 'tecnm' ? null : hexARgb(oscuro ? ACENTOS[pref].oscuro : ACENTOS[pref].claro);
+    let c = hexARgb(pref);
+    if (!c) return null;
+    // Color libre: se ajusta para que el texto blanco encima se lea bien (contraste 4.5:1)
+    for (let k = 0; k < 20 && contraste(c, [255, 255, 255]) < 4.5; k++) c = mezclar(c, [0, 0, 0], 0.08);
+    if (oscuro) c = mezclar(c, [255, 255, 255], 0.12);
+    return c;
+  }
+
+  function aplicarAcento() {
+    const raiz = document.documentElement;
+    const vars = ['--cm-primario', '--cm-primario-hover', '--cm-primario-suave', '--cm-enlace', '--cm-foco', '--a-p', '--a-p2', '--a-en', '--a-foco'];
+    const c = colorAcento();
+    if (!c) { vars.forEach(v => raiz.style.removeProperty(v)); return; }
+    const oscuro = temaEfectivo() === 'dark';
+    const hover = rgbAHex(oscuro ? mezclar(c, [255, 255, 255], 0.12) : mezclar(c, [0, 0, 0], 0.18));
+    const suave = rgbAHex(oscuro ? mezclar(c, [14, 20, 29], 0.72) : mezclar(c, [255, 255, 255], 0.88));
+    const enlace = rgbAHex(oscuro ? mezclar(c, [255, 255, 255], 0.45) : c);
+    const foco = 'rgba(' + c.map(Math.round).join(',') + ',' + (oscuro ? 0.45 : 0.3) + ')';
+    const base = rgbAHex(c);
+    [['--cm-primario', base], ['--cm-primario-hover', hover], ['--cm-primario-suave', suave], ['--cm-enlace', enlace], ['--cm-foco', foco],
+      ['--a-p', base], ['--a-p2', hover], ['--a-en', enlace], ['--a-foco', foco]].forEach(([k, v]) => raiz.style.setProperty(k, v));
+  }
+
+  function instalarAcento() {
+    aplicarAcento();
+    document.addEventListener('cdoc:tema', aplicarAcento);
+    window.addEventListener('storage', e => {
+      if (e.key === PREF_ACENTO) aplicarAcento();
+      if (e.key === PREF_GRAFICAS) document.dispatchEvent(new CustomEvent('cdoc:graficas'));
+    });
+  }
+
+  /* ---------------- Ventana "Tu Mod se actualizó" ---------------- */
+  function mostrarNovedades() {
+    if ($('.cdoc-novedades')) return;
+    const lista = (items, clase) => el('ul', { class: 'cdoc-nov-lista ' + clase }, items.map(t => el('li', { text: t })));
+    const cerrar = () => {
+      caja.classList.remove('cdoc-nov-visible');
+      setTimeout(() => caja.remove(), 450);
+    };
+    const ic = el('div', { class: 'cdoc-nov-ic' });
+    ic.appendChild(icono(['M12 3l1.9 4.6L19 8.2l-3.8 3.4 1.1 5.1L12 14.1 7.7 16.7l1.1-5.1L5 8.2l5.1-.6Z'], 22));
+    const x = el('button', { type: 'button', class: 'cdoc-nov-x', 'aria-label': 'Cerrar' });
+    x.appendChild(icono(IC.cerrar, 18));
+    x.addEventListener('click', cerrar);
+    const ok = el('button', { type: 'button', class: 'cdoc-btn', text: 'Entendido' });
+    ok.addEventListener('click', cerrar);
+    const caja = el('aside', { class: 'cdoc-novedades', role: 'dialog', 'aria-label': 'Novedades de CONECT Mod Docentes' }, [
+      el('div', { class: 'cdoc-nov-cab' }, [
+        ic,
+        el('div', { class: 'cdoc-nov-tit' }, [
+          el('b', { text: 'Tu Mod se actualizó' }),
+          el('span', { text: 'y tiene funciones nuevas que nos gustaría que revises' })
+        ]),
+        x
+      ]),
+      el('div', { class: 'cdoc-nov-cuerpo' }, [
+        el('span', { class: 'cdoc-chip cdoc-chip-ok', text: 'Versión ' + VERSION }),
+        el('h3', { text: 'Nuevo' }), lista(NOVEDADES.nuevo, 'cdoc-nov-nuevo'),
+        el('h3', { text: 'Corregido' }), lista(NOVEDADES.corregido, 'cdoc-nov-corregido')
+      ]),
+      el('div', { class: 'cdoc-nov-pie' }, [
+        el('a', { href: 'https://github.com/Botello-Santos/conect-mod/releases', target: '_blank', rel: 'noopener', text: 'Ver todos los cambios' }),
+        ok
+      ])
+    ]);
+    document.documentElement.appendChild(caja); // fuera de <body>: las reglas que ocultan contenido original no la afectan
+    requestAnimationFrame(() => requestAnimationFrame(() => caja.classList.add('cdoc-nov-visible')));
+    ok.focus({ preventScroll: true });
+  }
+
+  /** En el marco de contenido: la primera vez con esta versión aparece la ventana. */
+  function programarNovedades() {
+    if (window.name !== 'fracontenido') return;
+    window.addEventListener('message', e => {
+      if (e.origin === location.origin && e.data && e.data.cdoc === 'novedades') mostrarNovedades();
+    });
+    if (leerPref(PREF_NOVEDADES, '') === VERSION) return;
+    guardarPref(PREF_NOVEDADES, VERSION);
+    setTimeout(mostrarNovedades, 900);
+  }
+
+  /* ---------------- Opciones (botón \u2699 de la barra lateral) ---------------- */
+  const ICONO_AJUSTES = ['M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z', 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z'];
+
+  function botonOpciones() {
+    const boton = el('button', { type: 'button', class: 'cdoc-btn-icono', 'aria-label': 'Opciones del mod', title: 'Opciones', 'aria-expanded': 'false' });
+    boton.appendChild(icono(ICONO_AJUSTES, 18));
+    let panel = null;
+    const cerrar = () => { if (panel) { panel.remove(); panel = null; boton.setAttribute('aria-expanded', 'false'); } };
+    boton.addEventListener('click', e => {
+      e.stopPropagation();
+      if (panel) { cerrar(); return; }
+      panel = construirOpciones(cerrar);
+      ($('.cdoc-side') || document.documentElement).appendChild(panel);
+      boton.setAttribute('aria-expanded', 'true');
+    });
+    document.addEventListener('click', e => { if (panel && !panel.contains(e.target) && e.target !== boton) cerrar(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+    return boton;
+  }
+
+  function construirOpciones(cerrar) {
+    const actual = leerPref(PREF_ACENTO, 'tecnm');
+    const muestras = el('div', { class: 'cdoc-op-muestras', role: 'radiogroup', 'aria-label': 'Color de acento' });
+    const marcar = v => $$('.cdoc-op-muestra', muestras).forEach(b => b.setAttribute('aria-checked', String(b.dataset.v === v)));
+    const elegir = v => { guardarPref(PREF_ACENTO, v); aplicarAcento(); marcar(v); };
+    Object.entries(ACENTOS).forEach(([k, a]) => {
+      const b = el('button', { type: 'button', class: 'cdoc-op-muestra', role: 'radio', 'data-v': k, title: a.nombre, 'aria-label': a.nombre, style: '--m:' + a.claro });
+      b.addEventListener('click', () => elegir(k));
+      muestras.appendChild(b);
+    });
+    const libre = el('input', { type: 'color', class: 'cdoc-op-libre', title: 'Otro color', 'aria-label': 'Otro color', value: hexARgb(actual) ? actual : '#1b396a' });
+    libre.addEventListener('input', () => elegir(libre.value));
+    muestras.appendChild(libre);
+    marcar(actual);
+
+    const graficas = el('input', { type: 'checkbox', id: 'cdoc-op-graficas', role: 'switch' });
+    graficas.checked = leerPref(PREF_GRAFICAS, '1') === '1';
+    graficas.addEventListener('change', () => guardarPref(PREF_GRAFICAS, graficas.checked ? '1' : '0'));
+
+    const novedades = el('button', { type: 'button', class: 'cdoc-op-enlace', text: 'Ver las novedades de la versión ' + VERSION });
+    novedades.addEventListener('click', () => {
+      try { window.top.frames.fracontenido.postMessage({ cdoc: 'novedades' }, location.origin); } catch (e) { /* nada */ }
+      if (esCelular()) alternarMenu(false);
+      cerrar();
+    });
+    const restablecer = el('button', { type: 'button', class: 'cdoc-op-enlace', text: 'Restablecer el color original' });
+    restablecer.addEventListener('click', () => elegir('tecnm'));
+
+    return el('div', { class: 'cdoc-opciones', role: 'dialog', 'aria-label': 'Opciones del mod' }, [
+      el('b', { class: 'cdoc-op-tit', text: 'Opciones de CONECT Mod' }),
+      el('div', { class: 'cdoc-op-etq', text: 'Color de acento' }),
+      muestras,
+      restablecer,
+      el('label', { class: 'cdoc-op-switch', for: 'cdoc-op-graficas' }, [graficas, el('span', { text: 'Gráficas en los reportes de calificaciones' })]),
+      el('div', { class: 'cdoc-op-sep' }),
+      novedades,
+      el('div', { class: 'cdoc-op-version', text: 'Versión ' + VERSION + ' · Alt + T cambia el tema' })
+    ]);
+  }
+
+  /* ---------------- Gráficas de los reportes ---------------- */
+  function svgN(tag, attrs, texto) {
+    const n = document.createElementNS(SVG_NS, tag);
+    Object.entries(attrs || {}).forEach(([k, v]) => n.setAttribute(k, String(v)));
+    if (texto != null) n.textContent = texto;
+    return n;
+  }
+
+  const RANGOS = [
+    { etq: '0\u201359', min: 0, max: 59, clase: 'r1' },
+    { etq: '60\u201369', min: 60, max: 69, clase: 'r2' },
+    { etq: '70\u201379', min: 70, max: 79, clase: 'r3' },
+    { etq: '80\u201389', min: 80, max: 89, clase: 'r4' },
+    { etq: '90\u2013100', min: 90, max: 100, clase: 'r5' }
+  ];
+
+  function graficaRangos(valores) {
+    const conteos = RANGOS.map(r => valores.filter(v => v >= r.min && v <= r.max).length);
+    const max = Math.max(1, ...conteos);
+    const W = 420, H = 210, m = { t: 22, r: 10, b: 34, l: 30 };
+    const w = W - m.l - m.r, h = H - m.t - m.b, banda = w / RANGOS.length;
+    const svg = svgN('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'cdoc-svg', role: 'img', 'aria-label': 'Alumnos por rango de calificación: ' + RANGOS.map((r, i) => r.etq + ' ' + conteos[i]).join(', ') });
+    const pasos = Math.min(max, 4);
+    for (let k = 0; k <= pasos; k++) {
+      const v = Math.round(max * k / pasos), y = m.t + h - (v / max) * h;
+      svg.appendChild(svgN('line', { x1: m.l, x2: W - m.r, y1: y, y2: y, class: 'cdoc-svg-rejilla' }));
+      svg.appendChild(svgN('text', { x: m.l - 6, y: y + 4, 'text-anchor': 'end', class: 'cdoc-svg-eje' }, v));
+    }
+    RANGOS.forEach((r, i) => {
+      const bh = (conteos[i] / max) * h, x = m.l + banda * i + banda * 0.18, bw = banda * 0.64, y = m.t + h - bh;
+      const g = svgN('g', { class: 'cdoc-svg-barra ' + r.clase, style: '--i:' + i });
+      g.appendChild(svgN('title', {}, r.etq + ': ' + conteos[i] + ' alumno(s)'));
+      g.appendChild(svgN('rect', { x, y, width: bw, height: Math.max(bh, 0.001), rx: 6 }));
+      g.appendChild(svgN('text', { x: x + bw / 2, y: y - 6, 'text-anchor': 'middle', class: 'cdoc-svg-valor' }, conteos[i]));
+      g.appendChild(svgN('text', { x: x + bw / 2, y: H - 12, 'text-anchor': 'middle', class: 'cdoc-svg-eje' }, r.etq));
+      svg.appendChild(g);
+    });
+    return svg;
+  }
+
+  function graficaAprobacion(apr, rep, pend) {
+    const total = apr + rep + pend || 1;
+    const R = 62, C = 2 * Math.PI * R;
+    const svg = svgN('svg', { viewBox: '0 0 180 180', class: 'cdoc-svg cdoc-svg-dona', role: 'img', 'aria-label': 'Aprobados ' + apr + ', reprobados ' + rep + ', pendientes ' + pend });
+    svg.appendChild(svgN('circle', { cx: 90, cy: 90, r: R, class: 'cdoc-dona-fondo' }));
+    let acum = 0;
+    [[apr, 'apr'], [rep, 'rep'], [pend, 'pend']].forEach(([n, cls]) => {
+      if (!n) return;
+      const largo = (n / total) * C;
+      svg.appendChild(svgN('circle', { cx: 90, cy: 90, r: R, class: 'cdoc-dona-' + cls, 'stroke-dasharray': largo + ' ' + (C - largo), 'stroke-dashoffset': -acum, transform: 'rotate(-90 90 90)' }));
+      acum += largo;
+    });
+    const pct = apr + rep ? Math.round((apr / (apr + rep)) * 100) : 0;
+    svg.appendChild(svgN('text', { x: 90, y: 92, 'text-anchor': 'middle', class: 'cdoc-dona-num' }, pct + '%'));
+    svg.appendChild(svgN('text', { x: 90, y: 112, 'text-anchor': 'middle', class: 'cdoc-svg-eje' }, 'aprobación'));
+    return svg;
+  }
+
+  function graficaParciales(promedios) {
+    const W = 420, H = 210, m = { t: 24, r: 10, b: 34, l: 30 };
+    const w = W - m.l - m.r, h = H - m.t - m.b, banda = w / promedios.length;
+    const y = v => m.t + h - (v / 100) * h;
+    const svg = svgN('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'cdoc-svg', role: 'img', 'aria-label': 'Promedio por parcial: ' + promedios.map(p => p.etq + ' ' + (p.valor == null ? 'sin datos' : p.valor)).join(', ') });
+    [0, 25, 50, 75, 100].forEach(v => {
+      svg.appendChild(svgN('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: 'cdoc-svg-rejilla' }));
+      svg.appendChild(svgN('text', { x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end', class: 'cdoc-svg-eje' }, v));
+    });
+    svg.appendChild(svgN('line', { x1: m.l, x2: W - m.r, y1: y(70), y2: y(70), class: 'cdoc-svg-minima' }));
+    svg.appendChild(svgN('text', { x: W - m.r, y: y(70) - 5, 'text-anchor': 'end', class: 'cdoc-svg-minima-txt' }, 'mínima 70'));
+    promedios.forEach((p, i) => {
+      const x = m.l + banda * i + banda * 0.22, bw = banda * 0.56;
+      const g = svgN('g', { class: 'cdoc-svg-barra cdoc-svg-acento', style: '--i:' + i });
+      if (p.valor != null) {
+        g.appendChild(svgN('title', {}, p.etq + ': promedio ' + p.valor + ' (' + p.n + ' alumnos)'));
+        g.appendChild(svgN('rect', { x, y: y(p.valor), width: bw, height: m.t + h - y(p.valor), rx: 6 }));
+        g.appendChild(svgN('text', { x: x + bw / 2, y: y(p.valor) - 6, 'text-anchor': 'middle', class: 'cdoc-svg-valor' }, p.valor));
+      } else {
+        g.appendChild(svgN('text', { x: x + bw / 2, y: m.t + h - 8, 'text-anchor': 'middle', class: 'cdoc-svg-eje' }, 'sin datos'));
+      }
+      g.appendChild(svgN('text', { x: x + bw / 2, y: H - 12, 'text-anchor': 'middle', class: 'cdoc-svg-eje' }, p.etq));
+      svg.appendChild(g);
+    });
+    return svg;
+  }
+
+  /** Panel de gráficas sobre la tabla principal de un reporte. */
+  function graficasReporte(tabla, columnaCalif) {
+    let contenedor = null;
+    const dibujar = () => {
+      if (contenedor) { contenedor.remove(); contenedor = null; }
+      if (leerPref(PREF_GRAFICAS, '1') !== '1') return;
+      const filas = Array.from(tabla.rows).filter(tr => tr.cells.length > 3 && !tr.querySelector('th'));
+      const encab = Array.from(tabla.rows[0].cells).map(c => normalizar(texto(c)));
+      const numero = c => { const v = texto(c); return /^\d{1,3}$/.test(v) && +v <= 100 ? +v : null; };
+      const celdaDe = (tr, col) => (tr.cells.length === tabla.rows[0].cells.length ? tr.cells[col] : tr.cells[tr.cells.length - (tabla.rows[0].cells.length - col)]);
+      const tarjetas = [];
+      if (columnaCalif >= 0) {
+        const valores = []; let pend = 0;
+        filas.forEach(tr => { const c = celdaDe(tr, columnaCalif); const v = c ? numero(c) : null; if (v != null) valores.push(v); else if (c && texto(c)) pend++; });
+        if (valores.length) {
+          const apr = valores.filter(v => v >= 70).length;
+          const orden = valores.slice().sort((a, b) => a - b);
+          const mediana = orden.length % 2 ? orden[(orden.length - 1) / 2] : (orden[orden.length / 2 - 1] + orden[orden.length / 2]) / 2;
+          const prom = valores.reduce((a, v) => a + v, 0) / valores.length;
+          const kpi = (n, t) => el('div', { class: 'cdoc-kpi' }, [el('b', { text: String(n) }), el('span', { text: t })]);
+          tarjetas.push(el('section', { class: 'cdoc-card cdoc-graf' }, [el('h3', { text: 'Distribución de calificaciones' }), graficaRangos(valores)]));
+          tarjetas.push(el('section', { class: 'cdoc-card cdoc-graf cdoc-graf-dona' }, [
+            el('h3', { text: 'Aprobación' }), graficaAprobacion(apr, valores.length - apr, pend),
+            el('div', { class: 'cdoc-kpis' }, [kpi(Math.round(prom * 10) / 10, 'promedio'), kpi(mediana, 'mediana'), kpi(orden[orden.length - 1], 'más alta'), kpi(orden[0], 'más baja')])
+          ]));
+        }
+      }
+      const parciales = encab.map((h, i) => ({ h, i })).filter(x => /^PARC/.test(x.h));
+      if (parciales.length) {
+        const promedios = parciales.map(({ h, i }) => {
+          const vals = filas.map(tr => celdaDe(tr, i)).map(c => (c ? numero(c) : null)).filter(v => v != null);
+          return { etq: 'Parcial ' + ((/(\d)/.exec(h) || [])[1] || ''), valor: vals.length ? Math.round(vals.reduce((a, v) => a + v, 0) / vals.length * 10) / 10 : null, n: vals.length };
+        });
+        tarjetas.unshift(el('section', { class: 'cdoc-card cdoc-graf' }, [el('h3', { text: 'Promedio por parcial' }), graficaParciales(promedios)]));
+      }
+      if (!tarjetas.length) return;
+      contenedor = el('div', { class: 'cdoc-graficas' }, tarjetas);
+      const env = tabla.closest('.cdoc-t-envoltura') || tabla;
+      env.parentNode.insertBefore(contenedor, env);
+    };
+    dibujar();
+    document.addEventListener('cdoc:graficas', dibujar);
+  }
+
+  /* ---------------- Avisos de 2a oportunidad ---------------- */
+  function moduloAvisos2da() {
+    moduloGenerico();
+    const boton = $('input[type=submit]');
+    if (boton) { boton.removeAttribute('style'); boton.classList.add('cdoc-btn', 'cdoc-btn-grande'); }
+    $$('ul').forEach(u => u.classList.add('cdoc-card', 'cdoc-lista-avisos'));
   }
 
   /* ------------------------------------------------------------------------
@@ -1192,6 +1530,74 @@ html.cdoc-mod body.cdoc-captura input[type=reset]{background:transparent!importa
 .cdoc-resultado-ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--cm-exito-fondo);color:var(--cm-exito);margin-bottom:6px}
 .cdoc-resultado-ic.cdoc-mal{background:var(--cm-peligro-fondo);color:var(--cm-peligro)}
 .cdoc-resultado .cdoc-grupo-acciones{justify-content:center;margin-top:12px}
+/* Mis grupos: una captura por botón */
+.cdoc-capturas{display:flex;flex-wrap:wrap;gap:6px}
+html.cdoc-mod .cdoc-btn-captura{padding:7px 11px;font-size:13px}
+html.cdoc-mod .cdoc-btn-segunda{background:var(--cm-acento)!important;border-color:var(--cm-acento)!important}
+html.cdoc-mod[data-cdoc-tema="dark"] .cdoc-btn-segunda{color:#2a0d14!important}
+html.cdoc-mod .cdoc-grupo>.cdoc-btn-sec{align-self:flex-start}
+html.cdoc-mod .cdoc-btn-grande{padding:12px 22px;font-size:15px}
+.cdoc-lista-avisos{padding:14px 18px 14px 34px!important}
+.cdoc-lista-avisos li{margin:6px 0}
+/* Opciones */
+.cdoc-side-pie{position:relative}
+.cdoc-opciones{position:fixed;left:12px;bottom:64px;width:224px;background:var(--cm-superficie);border:1px solid var(--cm-borde);border-radius:12px;box-shadow:var(--cm-sombra-alta);padding:12px;z-index:50;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.cdoc-op-tit{font-size:14px}
+.cdoc-op-etq{font-size:12px;font-weight:600;color:var(--cm-texto-suave)}
+.cdoc-op-muestras{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cdoc-op-muestra{width:26px;height:26px;border-radius:50%;border:2px solid var(--cm-superficie);background:var(--m);box-shadow:0 0 0 1px var(--cm-borde);cursor:pointer;padding:0}
+.cdoc-op-muestra[aria-checked="true"]{box-shadow:0 0 0 2px var(--cm-texto)}
+.cdoc-op-libre{width:30px;height:30px;border:1px solid var(--cm-borde);border-radius:8px;padding:1px;background:var(--cm-superficie);cursor:pointer}
+.cdoc-op-switch{display:flex;gap:8px;align-items:center;cursor:pointer}
+.cdoc-op-switch input{accent-color:var(--cm-primario);width:16px;height:16px}
+.cdoc-op-sep{border-top:1px solid var(--cm-borde)}
+.cdoc-op-enlace{border:0;background:none;padding:0;text-align:left;color:var(--cm-enlace);cursor:pointer;font:inherit;font-size:12.5px}
+.cdoc-op-enlace:hover{text-decoration:underline}
+.cdoc-op-version{font-size:11.5px;color:var(--cm-texto-suave)}
+/* Ventana de novedades */
+.cdoc-novedades{position:fixed;right:20px;bottom:20px;width:min(400px,calc(100vw - 32px));max-height:calc(100vh - 40px);display:flex;flex-direction:column;background:var(--cm-superficie);color:var(--cm-texto);border:1px solid var(--cm-borde);border-radius:16px;box-shadow:0 24px 60px rgba(16,24,40,.28);z-index:9999;transform:translateX(calc(100% + 40px));opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s;font:14px/1.5 var(--cm-fuente)}
+.cdoc-novedades.cdoc-nov-visible{transform:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.cdoc-novedades{transition:opacity .2s;transform:none}}
+.cdoc-nov-cab{display:flex;gap:12px;align-items:flex-start;padding:16px 16px 10px;background:linear-gradient(135deg,var(--cm-primario),var(--cm-primario-hover));color:#fff;border-radius:15px 15px 0 0}
+.cdoc-nov-ic{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.cdoc-nov-tit{flex:1}
+.cdoc-nov-tit b{display:block;font-size:17px;line-height:1.25}
+.cdoc-nov-tit span{display:block;font-size:13px;opacity:.9}
+.cdoc-nov-x{border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:8px;width:32px;height:32px;display:grid;place-items:center;cursor:pointer;padding:0}
+.cdoc-nov-cuerpo{padding:12px 18px;overflow:auto}
+.cdoc-nov-cuerpo h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin:12px 0 4px;color:var(--cm-texto-suave)}
+.cdoc-nov-lista{margin:0;padding-left:20px}
+.cdoc-nov-lista li{margin:5px 0;font-size:13.5px}
+.cdoc-nov-nuevo li::marker{content:'\\2728  '}
+.cdoc-nov-corregido li::marker{content:'\\2714  ';color:var(--cm-exito)}
+.cdoc-nov-pie{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px 16px;border-top:1px solid var(--cm-borde)}
+.cdoc-nov-pie a{font-size:13px}
+/* Gráficas */
+.cdoc-graficas{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:6px 0 14px}
+.cdoc-graf{margin:0;padding:14px 16px}
+.cdoc-graf h3{font-size:14px;margin:0 0 6px;color:var(--cm-texto)}
+.cdoc-graf-dona{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.cdoc-graf-dona h3{width:100%}
+.cdoc-svg{width:100%;height:auto;max-height:230px;display:block;overflow:visible}
+.cdoc-svg-dona{width:150px;flex:none}
+.cdoc-svg-rejilla{stroke:var(--cm-borde);stroke-width:1}
+.cdoc-svg-eje{fill:var(--cm-texto-suave);font-size:11px;font-family:var(--cm-fuente)}
+.cdoc-svg-valor{fill:var(--cm-texto);font-size:12px;font-weight:700;font-family:var(--cm-fuente)}
+.cdoc-svg-barra rect{transform-origin:bottom;transform-box:fill-box;animation:cdoc-crecer .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 70ms)}
+@keyframes cdoc-crecer{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.cdoc-svg-barra rect{animation:none}}
+.cdoc-svg-barra.r1 rect{fill:#d64545}.cdoc-svg-barra.r2 rect{fill:#e8873a}.cdoc-svg-barra.r3 rect{fill:#e5b93c}.cdoc-svg-barra.r4 rect{fill:#4a86d4}.cdoc-svg-barra.r5 rect{fill:#2f9e6b}
+.cdoc-svg-acento rect{fill:var(--cm-primario)}
+.cdoc-svg-minima{stroke:var(--cm-peligro);stroke-width:1.5;stroke-dasharray:5 4}
+.cdoc-svg-minima-txt{fill:var(--cm-peligro);font-size:10.5px;font-weight:600;font-family:var(--cm-fuente)}
+.cdoc-dona-fondo{fill:none;stroke:var(--cm-neutro-fondo);stroke-width:20}
+.cdoc-dona-apr,.cdoc-dona-rep,.cdoc-dona-pend{fill:none;stroke-width:20;transition:stroke-dasharray .6s}
+.cdoc-dona-apr{stroke:#2f9e6b}.cdoc-dona-rep{stroke:#d64545}.cdoc-dona-pend{stroke:#9aa5b5}
+.cdoc-dona-num{fill:var(--cm-texto);font-size:28px;font-weight:800;font-family:var(--cm-fuente)}
+.cdoc-kpis{display:grid;grid-template-columns:repeat(2,minmax(70px,1fr));gap:8px;flex:1;min-width:150px}
+.cdoc-kpi{background:var(--cm-superficie-2);border:1px solid var(--cm-borde);border-radius:10px;padding:8px 10px}
+.cdoc-kpi b{display:block;font-size:20px;line-height:1.1}
+.cdoc-kpi span{font-size:12px;color:var(--cm-texto-suave)}
 @media (max-width:560px){.cdoc-pagina{padding:14px 12px 30px}body.cdoc-pagina-cuerpo{padding:12px!important}.cdoc-bienvenida{flex-direction:column;align-items:flex-start}}
 `;
 
@@ -1217,7 +1623,10 @@ html.cdoc-mod body.cdoc-captura input[type=reset]{background:transparent!importa
     'cat_rpt_calfinales.asp': moduloReporte,
     'cat_cap_parcial.asp': moduloCaptura,
     'cat_cambiapwd.asp': moduloContrasena,
-    'cat_guarda_calpar.asp': moduloGuardado
+    'cat_guarda_calpar.asp': moduloGuardado,
+    'cat_cap_regu_trad.asp': moduloCaptura,
+    'cat_guarda_calreg_trad.asp': moduloGuardado,
+    'cat_cap_avisos2daoportunidad.asp': moduloAvisos2da
   };
   const SIN_DISENO = ['', 'index.html', 'bienvenido.asp', 'portal_contenido.asp', 'redireccionar.asp', 'cat_posic_nav.asp', 'cerrar_sesion.asp'];
 
@@ -1227,6 +1636,7 @@ html.cdoc-mod body.cdoc-captura input[type=reset]{background:transparent!importa
     if (/[?&]sinmod\b/i.test(location.search)) return;
     if (!document.body || document.body.tagName === 'FRAMESET') return;
     instalarTema();
+    instalarAcento();
     const acceso = detectarAcceso();
     if (acceso) {
       marcos('acceso');
