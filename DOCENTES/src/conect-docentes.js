@@ -322,9 +322,15 @@
      ------------------------------------------------------------------------ */
   const RE_ES_CONTROL = /^[A-Z]{0,3}\d{6,}[A-Z]?$/;
 
-  function leerLibro(buffer) {
+  /**
+   * Lee el libro desde un data: URL (texto base64). En Firefox el ArrayBuffer que
+   * entrega FileReader pertenece a la página y la extensión no puede leerlo
+   * ("Permission denied"); un texto sí cruza sin restricciones.
+   */
+  function leerLibro(dataUrl) {
     if (typeof XLSX === 'undefined') throw new Error('No se cargó la librería para leer Excel (SheetJS).');
-    return XLSX.read(buffer, { type: 'array', cellDates: false });
+    const base64 = String(dataUrl).replace(/^data:[^,]*,/, '');
+    return XLSX.read(base64, { type: 'base64', cellDates: false });
   }
 
   function hojaAMatriz(libro, nombreHoja) {
@@ -1536,7 +1542,7 @@
       lector.onerror = () => avisar('No se pudo leer el archivo.', 'error');
       lector.onload = () => {
         try {
-          libro = leerLibro(new Uint8Array(lector.result));
+          libro = leerLibro(String(lector.result));
           ui.nombreArchivo.textContent = 'Archivo: ' + archivo.name;
           // ¿Plantilla mejorada? Se lee por su estructura (bloques por parcial)
           const mej = leerPlantillaMejorada(libro, modelo);
@@ -1563,7 +1569,7 @@
           avisar('No se pudo interpretar el archivo: ' + err.message, 'error');
         }
       };
-      lector.readAsArrayBuffer(archivo);
+      lector.readAsDataURL(archivo);
     }
 
     function seleccionarHoja(nombre) {

@@ -1036,7 +1036,7 @@ html.cdoc-cambiando-tema *,html.cdoc-cambiando-tema *::before{transition:backgro
   /* ------------------------------------------------------------------------
      Versión, novedades y preferencias opcionales
      ------------------------------------------------------------------------ */
-  const VERSION = '1.5.0';
+  const VERSION = '1.5.1';
   const NOVEDADES = {
     nuevo: [
       'En Mis grupos hay un botón por cada captura abierta (por ejemplo "Parcial 1 · 2ª oport." y "Parcial 3 · 1ª oport.").',
@@ -1046,6 +1046,7 @@ html.cdoc-cambiando-tema *,html.cdoc-cambiando-tema *::before{transition:backgro
       'Esta ventana: cada vez que el mod se actualice te contará qué cambió.'
     ],
     corregido: [
+      'Firefox: al subir el archivo de Excel aparecía un error de permisos y no se leía.',
       'El botón "Capturar" abría siempre la primera captura de la lista (2ª oportunidad del parcial 1) aunque eligieras otra.',
       'La captura de 2ª oportunidad no mostraba el panel de Excel.',
       'Firefox: ya se descargan las plantillas de Excel y se lee bien el horario para la asistencia (v1.4.1).'

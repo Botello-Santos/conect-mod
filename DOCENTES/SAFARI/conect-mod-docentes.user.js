@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         CONECT Mod Docentes - Captura desde Excel
 // @namespace    https://purisima.tecnm.mx/conect_docentes/
-// @version      1.5.0
+// @version      1.5.1
 // @description  Rediseño del portal CONECT de docentes del ITSPR (modo oscuro, horario visual, grupos) y captura de calificaciones desde Excel. Todo se procesa localmente.
 // @author       Equipo CONECT Mod
 // @match        https://purisima.tecnm.mx/conect_docentes/*
@@ -1049,7 +1049,7 @@ html.cdoc-cambiando-tema *,html.cdoc-cambiando-tema *::before{transition:backgro
   /* ------------------------------------------------------------------------
      Versión, novedades y preferencias opcionales
      ------------------------------------------------------------------------ */
-  const VERSION = '1.5.0';
+  const VERSION = '1.5.1';
   const NOVEDADES = {
     nuevo: [
       'En Mis grupos hay un botón por cada captura abierta (por ejemplo "Parcial 1 · 2ª oport." y "Parcial 3 · 1ª oport.").',
@@ -1059,6 +1059,7 @@ html.cdoc-cambiando-tema *,html.cdoc-cambiando-tema *::before{transition:backgro
       'Esta ventana: cada vez que el mod se actualice te contará qué cambió.'
     ],
     corregido: [
+      'Firefox: al subir el archivo de Excel aparecía un error de permisos y no se leía.',
       'El botón "Capturar" abría siempre la primera captura de la lista (2ª oportunidad del parcial 1) aunque eligieras otra.',
       'La captura de 2ª oportunidad no mostraba el panel de Excel.',
       'Firefox: ya se descargan las plantillas de Excel y se lee bien el horario para la asistencia (v1.4.1).'
@@ -2010,9 +2011,15 @@ html.cdoc-mod .cdoc-btn-grande{padding:12px 22px;font-size:15px}
      ------------------------------------------------------------------------ */
   const RE_ES_CONTROL = /^[A-Z]{0,3}\d{6,}[A-Z]?$/;
 
-  function leerLibro(buffer) {
+  /**
+   * Lee el libro desde un data: URL (texto base64). En Firefox el ArrayBuffer que
+   * entrega FileReader pertenece a la página y la extensión no puede leerlo
+   * ("Permission denied"); un texto sí cruza sin restricciones.
+   */
+  function leerLibro(dataUrl) {
     if (typeof XLSX === 'undefined') throw new Error('No se cargó la librería para leer Excel (SheetJS).');
-    return XLSX.read(buffer, { type: 'array', cellDates: false });
+    const base64 = String(dataUrl).replace(/^data:[^,]*,/, '');
+    return XLSX.read(base64, { type: 'base64', cellDates: false });
   }
 
   function hojaAMatriz(libro, nombreHoja) {
@@ -3224,7 +3231,7 @@ html.cdoc-mod .cdoc-btn-grande{padding:12px 22px;font-size:15px}
       lector.onerror = () => avisar('No se pudo leer el archivo.', 'error');
       lector.onload = () => {
         try {
-          libro = leerLibro(new Uint8Array(lector.result));
+          libro = leerLibro(String(lector.result));
           ui.nombreArchivo.textContent = 'Archivo: ' + archivo.name;
           // ¿Plantilla mejorada? Se lee por su estructura (bloques por parcial)
           const mej = leerPlantillaMejorada(libro, modelo);
@@ -3251,7 +3258,7 @@ html.cdoc-mod .cdoc-btn-grande{padding:12px 22px;font-size:15px}
           avisar('No se pudo interpretar el archivo: ' + err.message, 'error');
         }
       };
-      lector.readAsArrayBuffer(archivo);
+      lector.readAsDataURL(archivo);
     }
 
     function seleccionarHoja(nombre) {
