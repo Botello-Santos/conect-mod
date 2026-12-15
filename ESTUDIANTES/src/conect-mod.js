@@ -1013,13 +1013,159 @@ html[data-bs-theme="dark"].cm-activo .cm-svg-general, html[data-bs-theme="dark"]
 html[data-bs-theme="dark"].cm-activo .cm-svg-general-txt { stroke: none; }
 html.cm-activo .cm-svg-minima { stroke: var(--cm-peligro); stroke-width: 1.25; stroke-dasharray: 3 4; opacity: .85; }
 html.cm-activo .cm-svg-minima-txt { fill: var(--cm-peligro); font-size: .68rem; font-weight: 600; font-family: var(--cm-fuente); }
+/* --------------------------------------------------------------------------
+   9. Páginas secundarias del portal (versión 1.5)
+   Estas páginas traen colores fijos (blanco, celeste, gris): aquí se cambian
+   por los del tema para que también funcionen en modo oscuro.
+   -------------------------------------------------------------------------- */
+html.cm-activo body.cm-contenido { background-color: var(--cm-fondo) !important; }
+html.cm-activo .cm-fondo-tema { background-color: var(--cm-superficie) !important; }
+html.cm-activo body.cm-contenido .headercolor {
+  background: var(--cm-superficie) !important; border: 1px solid var(--cm-borde) !important;
+  border-radius: var(--cm-radio); margin-bottom: 1rem;
+}
+html.cm-activo body.cm-contenido .headercolor .nav-link {
+  color: var(--cm-texto) !important; text-decoration: none !important; font-weight: 700; font-size: 1.1rem;
+}
+html.cm-activo body.cm-contenido .table-container,
+html.cm-activo body.cm-contenido .card-container {
+  background: var(--cm-superficie) !important; color: var(--cm-texto) !important;
+  border: 1px solid var(--cm-borde); border-radius: var(--cm-radio); box-shadow: var(--cm-sombra) !important;
+}
+html.cm-activo body.cm-contenido .table-container h3,
+html.cm-activo body.cm-contenido .card-container .logo-header { color: var(--cm-texto) !important; font-size: 1.25rem; font-weight: 700; }
+html.cm-activo body.cm-contenido .card-container label,
+html.cm-activo body.cm-contenido .card-container .form-text,
+html.cm-activo body.cm-contenido .card-container .footer-note { color: var(--cm-texto-suave) !important; }
+html.cm-activo body.cm-contenido .alert-destacado {
+  background: var(--cm-aviso-fondo) !important; color: var(--cm-aviso) !important; border: 1px solid currentColor !important; box-shadow: none !important;
+}
+html.cm-activo body.cm-contenido .container.text-center:not([data-cmod] *) {
+  background: var(--cm-superficie) !important; color: var(--cm-texto) !important;
+  border: 1px solid var(--cm-borde) !important; border-radius: var(--cm-radio); height: auto !important;
+}
+html.cm-activo body.cm-contenido .container.text-center > .centrado > .alert {
+  background: var(--cm-primario-suave) !important; color: var(--cm-texto) !important;
+  border: 0 !important; border-left: 4px solid var(--cm-enlace) !important; margin: .5rem 0;
+}
+html.cm-activo body.cm-contenido .exclamation { color: var(--cm-enlace) !important; }
+html.cm-activo body.cm-contenido .tabla-lateral,
+html.cm-activo body.cm-contenido .datos-redondeados {
+  background: var(--cm-superficie) !important; color: var(--cm-texto) !important; box-shadow: none !important;
+}
+/* Botones antiguos del portal */
+html.cm-activo body.cm-contenido input[type="submit"]:not(.btn),
+html.cm-activo body.cm-contenido input[type="button"]:not(.btn) {
+  background: var(--cm-primario) !important; color: #fff !important; border: 0 !important;
+  border-radius: var(--cm-radio-sm) !important; padding: .5rem 1rem !important;
+  font: 600 .9rem/1.3 var(--cm-fuente) !important; cursor: pointer; box-shadow: none !important;
+}
+html.cm-activo body.cm-contenido input[type="submit"]:not(.btn):hover,
+html.cm-activo body.cm-contenido input[type="button"]:not(.btn):hover { background: var(--cm-primario-hover) !important; }
+
+/* Sólo se ve el diseño del mod. El contenido original sigue en la página (sus
+   botones y ligas se usan por debajo), pero no se muestra. */
+html.cm-activo body.cm-solo-mod { font-size: 0 !important; display: block !important; }
+html.cm-activo body.cm-solo-mod > :not([data-cmod]) { display: none !important; }
+html.cm-activo body.cm-solo-mod > [data-cmod] { font-size: .9375rem; }
+
+/* Contraseña */
+html.cm-activo .cm-pwd { position: relative; }
+html.cm-activo .cm-pwd input { padding-right: 2.75rem !important; }
+html.cm-activo .cm-pwd button {
+  position: absolute; right: .25rem; top: 50%; transform: translateY(-50%); width: 2.25rem; height: 2.25rem;
+  border: 0; background: transparent; color: var(--cm-texto-suave); border-radius: var(--cm-radio-sm);
+}
+
+/* Horario: clases de una hora */
+html.cm-activo .cm-bloque.cm-corto { padding: .25rem .5rem; justify-content: center; }
+html.cm-activo .cm-bloque.cm-corto strong,
+html.cm-activo .cm-bloque.cm-corto span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.cm-activo .cm-svg-valor.cm-dentro { fill: #fff; }
+
+/* Tendencia entre parciales */
+html.cm-activo .cm-tend { font-size: .7rem; font-weight: 700; font-variant-numeric: tabular-nums; min-height: 1em; }
+html.cm-activo .cm-sube { color: var(--cm-exito); }
+html.cm-activo .cm-baja { color: var(--cm-peligro); }
+
+/* Detalle de materias */
+html.cm-activo .cm-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0 .9rem; }
+html.cm-activo .cm-pesos { display: flex; gap: 3px; height: 1.9rem; margin: .35rem 0 .5rem; }
+html.cm-activo .cm-pesos > span {
+  display: grid; place-items: center; border-radius: .35rem; font-size: .75rem; font-weight: 700;
+  font-variant-numeric: tabular-nums; min-width: 0; overflow: hidden;
+}
+html.cm-activo .cm-leyenda { display: flex; flex-wrap: wrap; gap: .25rem .9rem; font-size: .8rem; margin: 0 0 .75rem; padding: 0; list-style: none; }
+html.cm-activo .cm-leyenda li { display: flex; align-items: center; gap: .4rem; }
+html.cm-activo .cm-leyenda i { width: .7rem; height: .7rem; border-radius: .2rem; border: 1px solid currentColor; flex: none; }
+html.cm-activo .cm-fechas { width: 100%; font-size: .8rem; font-variant-numeric: tabular-nums; border-collapse: collapse; }
+html.cm-activo .cm-fechas th { font-weight: 600; color: var(--cm-texto-suave); text-align: left; padding: .3rem .4rem; }
+html.cm-activo .cm-fechas td { padding: .35rem .4rem; border-top: 1px solid var(--cm-borde); }
+html.cm-activo .cm-fechas tr.cm-proxima td { background: var(--cm-primario-suave); font-weight: 600; }
+
+/* Requisitos y avances */
+html.cm-activo .cm-requisito { display: flex; gap: .9rem; align-items: flex-start; padding: .9rem 0; border-top: 1px solid var(--cm-borde); }
+html.cm-activo .cm-requisito:first-of-type { border-top: 0; }
+html.cm-activo .cm-requisito > .bi { font-size: 1.35rem; line-height: 1.2; }
+html.cm-activo .cm-requisito .progress { height: .5rem; margin-top: .45rem; max-width: 26rem; }
+html.cm-activo .cm-anillo { position: relative; width: 11rem; height: 11rem; flex: none; }
+html.cm-activo .cm-anillo svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+html.cm-activo .cm-anillo circle { fill: none; stroke-width: 11; }
+html.cm-activo .cm-anillo .cm-pista { stroke: var(--cm-neutro-fondo); }
+html.cm-activo .cm-anillo .cm-avance { stroke: var(--cm-primario); stroke-linecap: round; }
+html[data-bs-theme="dark"].cm-activo .cm-anillo .cm-avance { stroke: var(--cm-enlace); }
+html.cm-activo .cm-anillo > div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+html.cm-activo .cm-anillo strong { font-size: 2.1rem; line-height: 1; }
+html.cm-activo .cm-grande { font-size: 1.6rem; font-weight: 700; line-height: 1.2; margin: 0; }
+
+/* Monitoreo: lista de carreras */
+html.cm-activo .cm-carrera {
+  display: flex; align-items: center; gap: .75rem; width: 100%; text-align: left; padding: .7rem .9rem;
+  background: transparent; border: 0; border-top: 1px solid var(--cm-borde); color: var(--cm-texto);
+}
+html.cm-activo .cm-carrera:first-child { border-top: 0; }
+html.cm-activo .cm-carrera:hover { background: var(--cm-hover); }
+html.cm-activo .cm-carrera small { color: var(--cm-texto-suave); display: block; }
+html.cm-activo .cm-carrera .bi-chevron-right { margin-left: auto; color: var(--cm-texto-suave); }
+html.cm-activo .cm-carrera.cm-mia { background: var(--cm-primario-suave); }
+
+/* Hoy (inicio) */
+html.cm-activo .cm-hoy-lista { display: grid; gap: .4rem; }
+html.cm-activo .cm-hoy-lista .cm-lista-clase { margin: 0; }
+html.cm-activo .cm-hoy-lista .cm-pasada { opacity: .55; }
+html.cm-activo .cm-hoy-lista .cm-etiqueta { margin-left: auto; align-self: center; white-space: nowrap; }
+html.cm-activo .cm-proxima-ev { display: flex; gap: .5rem; align-items: baseline; margin: .85rem 0 0; font-size: .875rem; color: var(--cm-texto-suave); }
+
+/* Meta de promedio */
+html.cm-activo .cm-meta { display: grid; grid-template-columns: minmax(12rem, 18rem) 1fr; gap: 1rem 2rem; align-items: center; }
+html.cm-activo .cm-meta output { font-size: 1.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+html.cm-activo .cm-meta p { margin: 0; }
+@media (max-width: 767.98px) { html.cm-activo .cm-meta { grid-template-columns: 1fr; } }
+
+/* Calendario escolar */
+html.cm-activo .cm-cal-meses { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; }
+html.cm-activo .cm-cal-mes { border: 1px solid var(--cm-borde); border-radius: var(--cm-radio); padding: .9rem; }
+html.cm-activo .cm-cal-mes h3 { font-size: 1rem; font-weight: 700; margin: 0 0 .5rem; }
+html.cm-activo .cm-cal-dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; font-size: .8rem; font-variant-numeric: tabular-nums; }
+html.cm-activo .cm-cal-dias > * { display: grid; place-items: center; min-height: 1.9rem; border-radius: .35rem; }
+html.cm-activo .cm-cal-dias > b { color: var(--cm-texto-suave); font-size: .72rem; min-height: 1.4rem; }
+html.cm-activo .cm-cal-dias .cm-finde { color: var(--cm-texto-suave); }
+html.cm-activo .cm-cal-dias .cm-marcado { font-weight: 700; }
+html.cm-activo .cm-cal-dias .cm-es-hoy { outline: 2px solid var(--cm-enlace); outline-offset: -2px; font-weight: 700; }
+html.cm-activo .cm-cal-lista { list-style: none; margin: .75rem 0 0; padding: 0; font-size: .8rem; display: grid; gap: .35rem; }
+html.cm-activo .cm-cal-lista li { display: grid; grid-template-columns: 3.6rem 1fr; gap: .5rem; align-items: start; }
+html.cm-activo .cm-cal-lista span { border-radius: .35rem; text-align: center; font-weight: 700; padding: .05rem .25rem; white-space: nowrap; }
+html.cm-activo .cm-cal-lista .cm-paso { opacity: .55; }
+html.cm-activo .cm-cal-prox { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .75rem; margin-bottom: 1.25rem; }
+html.cm-activo .cm-cal-prox > div { padding: .75rem .9rem; border-radius: var(--cm-radio-sm); border-left: 4px solid currentColor; }
+html.cm-activo .cm-cal-prox strong { display: block; }
 `;
 
 /* ==========================================================================
    NÚCLEO: configuración, utilidades, tema, reversión segura y atajos
    ========================================================================== */
 
-const VERSION = '1.4.0';
+const VERSION = '1.5.0';
 const PREFIJO_LOG = '[CONECT Mod]';
 
 /* Hojas de estilo por CDN (únicas peticiones a servidores externos) */
@@ -1043,6 +1189,8 @@ const PREF = {
   minutosSesion: 'cmod.minutosSesion', // número, duración estimada de la sesión
   escala: 'cmod.escala',              // tamaño del texto: 0.875 a 1.5
   acento: 'cmod.acento',              // color de acento: 'tecnm' | 'guinda' | ... | '#rrggbb' (compartido con docentes)
+  meta: 'cmod.meta',                  // promedio general que el alumno quiere alcanzar (70 a 100)
+  calendarioVisto: 'cmod.calendarioVisto', // '1' cuando ya se avisó del calendario escolar
   novedades: 'cmod.estudiantes.novedades' // última versión cuyas novedades ya se mostraron
 };
 
@@ -1366,12 +1514,19 @@ function aplicarAcento() {
    -------------------------------------------------------------------------- */
 const NOVEDADES = {
   nuevo: [
-    'Color de acento personalizado: elige el color del portal en Opciones (icono de controles, arriba a la derecha).',
-    'Gráfica de promedios más completa: línea del promedio general, línea de la mínima aprobatoria (70) y barras con degradado.',
-    'Esta ventana: cada vez que el mod se actualice te contará qué cambió.'
+    'Hoy: en el inicio ves tu clase actual, la siguiente, el salón y la próxima evaluación.',
+    'Meta de promedio: mueve el control y te dice cuánto necesitas este semestre.',
+    'Nuevo diseño en Detalle de materias, Servicio social, Desarrollo humano, Reinscripción y Monitoreo de grupos.',
+    'Calificaciones: cada parcial indica si subiste o bajaste respecto al anterior.',
+    'Horario: nombres completos y botón para agregarlo al calendario de tu celular.',
+    'Calendario escolar Enero - Julio 2027: aparecerá solo en el menú cuando inicie el ciclo.'
   ],
   corregido: [
-    'Los paquetes para Chrome, Firefox y Safari ahora se generan desde el mismo código, con nombre y versión consistentes.'
+    'Modo oscuro: adeudos, pagos, servicio social, desarrollo humano y cambio de contraseña ya no muestran bloques blancos.',
+    'La línea del promedio general ya no tapa los números de la gráfica.',
+    'Las clases de una hora ya muestran el salón completo.',
+    'Acentos rotos en algunos títulos, como "Reinscripción".',
+    'Cambio de contraseña: lo que escribes ya no queda a la vista.'
   ]
 };
 function mostrarNovedades() {
@@ -1709,13 +1864,18 @@ function graficaSemestres(contenedor, semestres) {
     grad.append(svgEl('stop', { offset: '100%', style: 'stop-color: var(--cm-primario); stop-opacity: .55' }));
     defs.append(grad);
     svg.append(defs);
+    const totalMaterias = semestres.reduce((a, s) => a + (s.materias || 1), 0);
+    const general = semestres.reduce((a, s) => a + s.promedio * (s.materias || 1), 0) / (totalMaterias || 1);
+    const yGeneral = semestres.length > 1 && Number.isFinite(general) ? y(general) : -99;
     semestres.forEach((s, i) => {
       const cx = m.l + banda * i + banda / 2;
       const yTope = y(s.promedio);
       const grupo = svgEl('g', { class: 'cm-svg-barra', tabindex: '0', style: `--cm-i:${i}` });
       grupo.append(svgEl('title', {}, `${s.etiqueta} (${s.periodo}): promedio ${formatoNum(s.promedio)}, ${s.materias} materias`));
       grupo.append(svgEl('rect', { x: cx - anchoBarra / 2, y: yTope, width: anchoBarra, height: Math.max(0, m.t + h - yTope), rx: 6, style: `fill: url(#${idGrad})` }));
-      grupo.append(svgEl('text', { class: 'cm-svg-valor', x: cx, y: yTope - 8, 'text-anchor': 'middle' }, formatoNum(s.promedio)));
+      // Si la línea del promedio general pasa sobre el número, éste va dentro de la barra
+      const dentro = yGeneral < yTope + 2 && yGeneral > yTope - 8 - 14 * f && m.t + h - yTope > 24 * f;
+      grupo.append(svgEl('text', { class: `cm-svg-valor${dentro ? ' cm-dentro' : ''}`, x: cx, y: dentro ? yTope + 17 * f : yTope - 8, 'text-anchor': 'middle' }, formatoNum(s.promedio)));
       grupo.append(svgEl('text', { class: 'cm-svg-etiqueta', x: cx, y: alto - 26 * f, 'text-anchor': 'middle' }, s.etiqueta));
       grupo.append(svgEl('text', { class: 'cm-svg-eje', x: cx, y: alto - 10 * f, 'text-anchor': 'middle' }, s.periodo));
       svg.append(grupo);
@@ -1725,8 +1885,6 @@ function graficaSemestres(contenedor, semestres) {
       svg.append(svgEl('line', { class: 'cm-svg-minima', x1: m.l, x2: ancho - m.r, y1: y(70), y2: y(70) }));
       svg.append(svgEl('text', { class: 'cm-svg-minima-txt', x: m.l + 4, y: y(70) + 12 }, 'mínima 70'));
     }
-    const totalMaterias = semestres.reduce((a, s) => a + (s.materias || 1), 0);
-    const general = semestres.reduce((a, s) => a + s.promedio * (s.materias || 1), 0) / (totalMaterias || 1);
     if (semestres.length > 1 && Number.isFinite(general)) {
       svg.append(svgEl('line', { class: 'cm-svg-general', x1: m.l, x2: ancho - m.r, y1: y(general), y2: y(general) }));
       svg.append(svgEl('text', { class: 'cm-svg-general-txt', x: ancho - m.r, y: y(general) - 5, 'text-anchor': 'end' }, `General ${formatoNum(general)}`));
@@ -1782,7 +1940,12 @@ const SUBMENUS = {
   datospersonales: ['Datos personales', 'person-vcard'],
   reticula: ['Retícula', 'diagram-3'],
   micarrera: ['Mi carrera', 'mortarboard'],
-  buzon: ['Buzón', 'envelope']
+  buzon: ['Buzón', 'envelope'],
+  fechareins: ['Mi fecha de reinscripción', 'calendar-event'],
+  monit_gpos: ['Monitoreo de grupos', 'binoculars'],
+  doreins: ['Reinscribirme', 'pencil-square'],
+  verahorario: ['Horario de verano', 'calendar-week'],
+  vera_matxparxind: ['Detalle de materias de verano', 'journal-text']
 };
 /* Atajos de navegación que usan otras pantallas (por ejemplo, el inicio) */
 const DESTINOS = {
@@ -2124,6 +2287,14 @@ function moduloShell() {
     if (estado.actual !== 'sesion') return;
     cerrarMenuMovil();
     calculadora.abrir(opciones || {});
+  }
+
+  /* ---------------- Calendario escolar ---------------- */
+  let modalCalendario = null;
+  function abrirCalendario() {
+    if (!modalCalendario) { modalCalendario = crearCalendario(); insertar(modalCalendario, cuerpo, 'beforeend'); }
+    cerrarMenuMovil();
+    mostrarModal(modalCalendario);
   }
 
   /* ---------------- Tema ---------------- */
@@ -2484,6 +2655,19 @@ function moduloShell() {
     const itemCalc = { id: 'calculadora', etiqueta: 'Calculadora de parcial', icono: 'calculator', seccion: 'Herramientas', accion: () => abrirCalculadora(), descripcion: 'Estima tu calificación con los indicadores y sus porcentajes' };
     planos.push(itemCalc);
     lista.append(enlaceNav(itemCalc));
+    if (calendarioVisible()) {
+      const itemCal = { id: 'calendario', etiqueta: 'Calendario escolar', icono: 'calendar3', seccion: 'Herramientas', accion: abrirCalendario, descripcion: 'Evaluaciones, asuetos, vacaciones y reinscripciones del semestre' };
+      planos.push(itemCal);
+      lista.append(enlaceNav(itemCal));
+      if (leerPref(PREF.calendarioVisto, '0') !== '1') {
+        setTimeout(() => {
+          if ($('.cm-novedades')) return; // que no se encimen: se avisa en la siguiente visita
+          guardarPref(PREF.calendarioVisto, '1');
+          crearToast({ titulo: 'Nueva herramienta: calendario escolar', mensaje: 'Consulta evaluaciones, asuetos y vacaciones del semestre desde el menú.', demora: 10000,
+            acciones: [{ texto: 'Ver calendario', clase: 'btn-primary', fn: abrirCalendario }] });
+        }, 2000);
+      }
+    }
 
     lista.append(el('li', { class: 'cm-nav-titulo', text: 'Cuenta' }));
     const itemSalir = { id: 'salir', etiqueta: 'Salir del portal', icono: 'box-arrow-right', seccion: 'Cuenta', accion: salir, descripcion: 'Cerrar la sesión' };
@@ -2778,7 +2962,8 @@ function moduloShell() {
     menuListo: () => (estado.menu ? Promise.resolve(true) : menuListo),
     actividad: () => registrarActividad(),
     toast: (opciones) => crearToast(opciones),
-    calculadora: (opciones) => abrirCalculadora(opciones)
+    calculadora: (opciones) => abrirCalculadora(opciones),
+    calendario: () => abrirCalendario()
   };
   registrar(() => { try { delete window.CMOD; } catch (e) { window.CMOD = undefined; } });
   log(`Shell activo (versión ${VERSION}).`);
@@ -2929,6 +3114,15 @@ function encabezadoPortal() {
   const tabla = accion ? accion.closest('table') : null;
   if (!tabla) return null;
   agregarClases(tabla, 'cm-encabezado', 'cm-no-imprimir');
+  // Separadores "|" sueltos entre Imprimir e Inicio
+  const textos = document.createTreeWalker(tabla, NodeFilter.SHOW_TEXT);
+  while (textos.nextNode()) {
+    const n = textos.currentNode;
+    const previo = n.textContent;
+    if (previo.trim() !== '|') continue;
+    n.textContent = ' ';
+    registrar(() => { n.textContent = previo; });
+  }
   [$('#cmdimprimir'), $('#cmdhome')].forEach((etq) => {
     if (!etq) return;
     fijarAtributo(etq, 'role', 'button');
@@ -3037,7 +3231,7 @@ function ajustarContraste() {
   });
 }
 function instalarContraste() {
-  const correr = () => { try { ajustarContraste(); } catch (e) { avisar('No se pudo revisar el contraste.', e); } };
+  const correr = () => { try { ajustarFondos(); ajustarContraste(); } catch (e) { avisar('No se pudo revisar el contraste.', e); } };
   registrar(() => $$('.cm-texto-oscuro, .cm-texto-claro').forEach((n) => n.classList.remove('cm-texto-oscuro', 'cm-texto-claro')));
   // Se repite cuando terminan de cargar los estilos y cuando cambia el tema
   [300, 1200, 3000].forEach((ms) => setTimeout(correr, ms));
@@ -3045,8 +3239,39 @@ function instalarContraste() {
   escuchar(document, 'cmod:tema', () => setTimeout(correr, 50));
 }
 
+/** Corrige acentos rotos del portal: "ReinscripciÃ³n" -> "Reinscripción". */
+function repararAcentos(s) {
+  const cp1252 = { '\u2030': 0x89, '\u201c': 0x93, '\u0161': 0x9a, '\u2018': 0x91, '\u0153': 0x9c };
+  return s.replace(/([\u00c2\u00c3])([\u0080-\u00bf\u2030\u201c\u0161\u2018\u0153])/g, (todo, a, b) =>
+    String.fromCharCode(((a.charCodeAt(0) & 0x1f) << 6) | ((cp1252[b] || b.charCodeAt(0)) & 0x3f)));
+}
+function repararTextos() {
+  const textos = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (textos.nextNode()) {
+    const n = textos.currentNode;
+    const previo = n.textContent;
+    const nuevo = repararAcentos(previo);
+    if (nuevo === previo) continue;
+    n.textContent = nuevo;
+    registrar(() => { n.textContent = previo; });
+  }
+  if (repararAcentos(document.title) !== document.title) document.title = repararAcentos(document.title);
+}
+/** En modo oscuro, los bloques con fondo blanco o gris claro fijo toman el color del tema. */
+function ajustarFondos() {
+  $$('.cm-fondo-tema').forEach((n) => n.classList.remove('cm-fondo-tema'));
+  if (temaEfectivo() !== 'dark') return;
+  $$('body *').forEach((n) => {
+    if (/^(IMG|INPUT|SELECT|TEXTAREA|IFRAME|CANVAS)$/.test(n.tagName) || n.closest('[data-cmod]')) return;
+    const c = colorRgba(getComputedStyle(n).backgroundColor);
+    if (!c || c.a < 0.5 || luminancia(c) < 0.75) return;
+    if (Math.max(c.r, c.g, c.b) - Math.min(c.r, c.g, c.b) < 14) n.classList.add('cm-fondo-tema');
+  });
+}
+
 function prepararContenido() {
   agregarClases(document.body, 'cm-contenido');
+  repararTextos();
   restaurarTeclado();
   encabezadoPortal();
   instalarAtajosLocales();
@@ -3272,6 +3497,10 @@ function moduloInicio() {
     ]));
   }
 
+  const zonaHoy = el('div');
+  const zonaMeta = el('div');
+  pagina.append(zonaHoy);
+
   // Resumen académico
   const zonaResumen = el('div');
   const zonaGrafica = el('div', { class: 'cm-grafica' });
@@ -3288,6 +3517,8 @@ function moduloInicio() {
       ]))
     ])
   );
+
+  pagina.append(zonaMeta);
 
   // Datos generales completos
   const lista = el('dl', { class: 'cm-datos' });
@@ -3311,7 +3542,8 @@ function moduloInicio() {
   animarEntrada(pagina.children);
 
   pintarAccesos(accesos);
-  cargarResumen(zonaResumen, zonaGrafica);
+  cargarHoy(zonaHoy);
+  cargarResumen(zonaResumen, zonaGrafica).then((kardex) => { if (kardex) cargarMeta(zonaMeta, kardex); });
 }
 
 function pintarAccesos(contenedor) {
@@ -3356,13 +3588,15 @@ async function cargarResumen(zonaResumen, zonaGrafica) {
     const doc = new DOMParser().parseFromString(html, 'text/html');
     const pre = $$('pre', doc).find((p) => /Kardex/i.test(p.textContent));
     if (!pre) throw new Error('El kárdex no tiene el formato esperado.');
-    const { resumen, semestres } = parsearKardex(pre.textContent);
+    const kardex = parsearKardex(pre.textContent);
+    const { resumen, semestres } = kardex;
     if (!Number.isFinite(resumen.promedio)) throw new Error('No se encontró el promedio en el kárdex.');
     zonaResumen.replaceChildren(filaKpis(resumen));
     animarEntrada($$('.cm-kpi', zonaResumen));
     animarContadores(zonaResumen);
     if (semestres.length) graficaSemestres(zonaGrafica, semestres);
     else zonaGrafica.replaceChildren(el('p', { class: 'small text-body-secondary', text: 'Aún no hay semestres concluidos en tu kárdex.' }));
+    return kardex;
   } catch (e) {
     avisar('No se pudo calcular el resumen académico.', e);
     const api = apiShell();
@@ -3610,7 +3844,7 @@ function moduloHorario() {
   const cabecera = cabeceraPagina({
     titulo: 'Horario semanal',
     subtitulo: [datos.periodo ? `Periodo ${datos.periodo}` : '', datos.semestre ? `Semestre ${datos.semestre}` : '', datos.creditos ? `${datos.creditos} créditos` : ''].filter(Boolean).join(' · '),
-    acciones: [botonImprimir(), botonVistaOriginal(original, vista)]
+    acciones: [botonImprimir(), botonExportarHorario(datos), botonVistaOriginal(original, vista)].filter(Boolean)
   });
   agregarClases(cabecera, 'cm-pagina');
   vista.append(cabeceraImpresion(`Horario semanal ${datos.periodo}`.trim()));
@@ -3645,15 +3879,16 @@ function moduloHorario() {
       if (col < 0) return;
       const filaIni = (c.inicio - inicio) / PASO + 2;
       const span = Math.max(1, (c.fin - c.inicio) / PASO);
+      const corto = span <= 2; // una hora o menos: hora y salón en un renglón
       cuadricula.append(el('div', {
-        class: `cm-bloque cm-color-${m.color}`, role: 'cell', tabindex: '0',
+        class: `cm-bloque cm-color-${m.color}${corto ? ' cm-corto' : ''}`, role: 'cell', tabindex: '0',
         dataset: { materia: m.grupo },
         style: { gridColumn: String(col + 2), gridRow: `${filaIni} / span ${span}`, '--cm-i': String(col * 2 + Math.round((c.inicio - inicio) / 60)) },
         title: `${m.nombre} (${m.grupo})\n${aHora(c.inicio)} a ${aHora(c.fin)}${c.salon ? `\n${c.salon}` : ''}${m.docente ? `\n${enTitulo(m.docente)}` : ''}`
       }, [
         el('strong', { text: enTitulo(m.nombre) }),
-        el('span', { class: 'cm-num', text: `${aHora(c.inicio)} - ${aHora(c.fin)}` }),
-        c.salon ? el('span', { text: c.salon }) : null
+        el('span', { class: 'cm-num', text: `${aHora(c.inicio)} - ${aHora(c.fin)}${corto && c.salon ? ` · ${c.salon.replace(/^Sal[oó]n\s+/i, '')}` : ''}` }),
+        c.salon && !corto ? el('span', { text: c.salon }) : null
       ]));
     });
   });
@@ -3736,7 +3971,7 @@ function moduloHorario() {
     el('thead', {}, el('tr', {}, ['Materia', 'Grupo', 'Docente', 'Créditos', 'Horas por semana', 'Salón'].map((c) => el('th', { scope: 'col', text: c })))),
     cuerpo
   ])));
-  vista.append(el('p', { class: 'small text-body-secondary' }, [
+  vista.append(el('p', { class: 'small text-body-secondary cm-nota-recorte' }, [
     ico('info-circle', 'me-1'),
     'Los nombres de las materias y docentes vienen recortados desde el portal. Para descargar el temario de una materia usa "Ver formato original".'
   ]));
@@ -3773,6 +4008,7 @@ function moduloHorario() {
   vista.addEventListener('pointerleave', () => resaltar(null));
   vista.addEventListener('focusin', (e) => resaltar(materiaDe(e)));
   vista.addEventListener('focusout', () => resaltar(null));
+  completarNombres(datos, vista);
   animarEntrada([cabecera, ...vista.children]);
 }
 
@@ -3795,19 +4031,34 @@ function filasDeDatos(tabla) {
   while (i < filas.length && Array.from(filas[i].cells).every((c) => c.tagName === 'TH')) i++;
   return i;
 }
+function tendencia(parciales, i) {
+  const p = parciales[i];
+  const antes = parciales.slice(0, i).reverse().find((x) => !x.sinCaptura && Number.isFinite(x.valor));
+  if (!antes || p.sinCaptura || !Number.isFinite(p.valor)) return null;
+  const d = redondear(p.valor - antes.valor);
+  if (!d) return el('span', { class: 'cm-tend', text: '=', title: 'Igual que el parcial anterior' });
+  return el('span', { class: `cm-tend ${d > 0 ? 'cm-sube' : 'cm-baja'}`, title: `${d > 0 ? 'Subiste' : 'Bajaste'} ${formatoNum(Math.abs(d))} puntos`, text: `${d > 0 ? '▲' : '▼'} ${formatoNum(Math.abs(d))}` });
+}
 function tarjetaMateria({ nombre, grupo, parciales, pie, calcular }) {
   return el('div', { class: 'col-sm-6 col-xl-4' }, el('article', { class: 'cm-tarjeta cm-tarjeta-cuerpo cm-materia cm-interactiva' }, [
-    el('h3', { class: 'cm-materia-nombre', text: enTitulo(nombre) }),
+    el('h3', { class: 'cm-materia-nombre', dataset: { grupo }, text: enTitulo(nombre) }),
     el('div', { class: 'cm-materia-grupo', text: `Grupo ${grupo}` }),
-    el('div', { class: 'cm-parciales' }, parciales.map((p) => el('div', { class: 'cm-parcial' }, [
+    el('div', { class: 'cm-parciales' }, parciales.map((p, i) => el('div', { class: 'cm-parcial' }, [
       insigniaCalificacion(p.valor, { sinCaptura: p.sinCaptura, sufijo: p.estatus || '', titulo: p.titulo || '' }),
-      el('span', { text: `Parcial ${p.numero}` })
+      el('span', { text: `Parcial ${p.numero}` }),
+      tendencia(parciales, i)
     ]))),
     pie ? el('div', { class: 'cm-materia-pie' }, pie) : null,
     calcular && apiShell() ? el('button', {
       type: 'button', class: 'btn btn-sm btn-outline-primary mt-2 cm-no-imprimir', onclick: calcular
     }, [ico('calculator', 'me-1'), 'Estimar parcial']) : null
   ]));
+}
+/** El portal recorta los nombres en estas páginas: se completan con el detalle de materias. */
+function completarTarjetas(vista) {
+  leerDetalle().then((detalle) => detalle.forEach((d) => {
+    if (d.nombre) $$('.cm-materia-nombre', vista).filter((h) => h.dataset.grupo === d.grupo).forEach((h) => { h.textContent = enTitulo(d.nombre); });
+  })).catch((e) => avisar('No se pudieron completar los nombres de las materias.', e));
 }
 function leyendaSemantica() {
   return el('div', { class: 'd-flex flex-wrap gap-2 align-items-center small text-body-secondary mb-3' }, [
@@ -3903,6 +4154,7 @@ function moduloParciales() {
     el('h2', { class: 'cm-seccion', text: 'Detalle por indicador' })
   );
   insertar(vista, document.body, 'afterbegin');
+  completarTarjetas(vista);
 
   // Tablas originales con el nuevo estilo
   const tablaIndicadores = tablaConEncabezado('Indicadores');
@@ -3998,6 +4250,7 @@ function moduloFinales() {
     el('h2', { class: 'cm-seccion', text: 'Relación de calificaciones finales' })
   );
   insertar(vista, document.body, 'afterbegin');
+  completarTarjetas(vista);
   if (tablaEstatus) ocultar(tablaEstatus);
   estilizarTablaOriginal(tabla);
   $$('center > br, body > br').forEach(ocultar);
@@ -4471,6 +4724,682 @@ function crearCalculadora(herramientas) {
 }
 
 /* ==========================================================================
+   FECHAS Y CALENDARIO ESCOLAR
+   Las fechas salen del calendario oficial del ITSPR (Enero-Julio 2027).
+   La herramienta aparece sola en el menú a partir de `visibleDesde`.
+   ========================================================================== */
+const CALENDARIO = {
+  titulo: 'Calendario escolar Enero - Julio 2027',
+  visibleDesde: '2027-01-06',
+  visibleHasta: '2027-07-31',
+  periodo: /^ENE-JU[NL]-2027$/i,
+  inicioClases: '2027-01-25',
+  finClases: '2027-05-28',
+  meses: [[2027, 0], [2027, 1], [2027, 2], [2027, 3], [2027, 4], [2027, 5], [2027, 6]],
+  // Domingo con el que empieza cada semana de clases (1 a 17)
+  semanas: ['2027-01-24', '2027-01-31', '2027-02-07', '2027-02-14', '2027-02-21', '2027-02-28', '2027-03-07', '2027-03-14',
+    '2027-04-04', '2027-04-11', '2027-04-18', '2027-04-25', '2027-05-02', '2027-05-09', '2027-05-16', '2027-05-23', '2027-05-30'],
+  // [desde, hasta, tipo, texto]. Si dos coinciden, el primero da el color.
+  eventos: [
+    ['2027-01-01', '2027-01-01', 'vacaciones', 'Periodo vacacional'],
+    ['2027-01-04', '2027-01-05', 'vacaciones', 'Periodo vacacional'],
+    ['2027-01-06', '2027-01-06', 'otros', 'Inicio de actividades'],
+    ['2027-01-18', '2027-01-22', 'reinscripcion', 'Reinscripciones'],
+    ['2027-01-25', '2027-01-25', 'clases', 'Inicio de cursos'],
+    ['2027-01-29', '2027-01-29', 'otros', 'Inicio de cursos de posgrado'],
+    ['2027-02-01', '2027-02-01', 'asueto', 'Día de asueto'],
+    ['2027-03-01', '2027-03-05', 'evaluacion', 'Evaluación del parcial 1 (1ª oportunidad)'],
+    ['2027-03-10', '2027-03-10', 'calificaciones', 'Límite para entregar calificaciones del parcial 1'],
+    ['2027-03-13', '2027-03-13', 'otros', 'Curso propedéutico'],
+    ['2027-03-15', '2027-03-15', 'asueto', 'Día de asueto'],
+    ['2027-03-20', '2027-03-20', 'otros', 'Curso propedéutico'],
+    ['2027-03-22', '2027-03-27', 'vacaciones', 'Periodo vacacional'],
+    ['2027-03-29', '2027-04-03', 'vacaciones', 'Periodo vacacional'],
+    ['2027-04-05', '2027-04-05', 'otros', 'Inicio de actividades'],
+    ['2027-04-10', '2027-04-10', 'otros', 'Curso propedéutico'],
+    ['2027-04-17', '2027-04-17', 'otros', 'Curso propedéutico'],
+    ['2027-04-19', '2027-04-23', 'evaluacion', 'Evaluación del parcial 2 (1ª oportunidad)'],
+    ['2027-04-24', '2027-04-24', 'otros', 'Curso propedéutico'],
+    ['2027-04-28', '2027-04-28', 'calificaciones', 'Límite para entregar calificaciones del parcial 2'],
+    ['2027-05-01', '2027-05-01', 'asueto', 'Día de asueto'],
+    ['2027-05-05', '2027-05-05', 'asueto', 'Día de asueto'],
+    ['2027-05-08', '2027-05-08', 'otros', 'Curso propedéutico'],
+    ['2027-05-15', '2027-05-15', 'asueto', 'Día de asueto'],
+    ['2027-05-22', '2027-05-22', 'otros', 'Curso propedéutico'],
+    ['2027-05-28', '2027-05-28', 'clases', 'Fin de cursos'],
+    ['2027-05-24', '2027-05-28', 'evaluacion', 'Evaluación del parcial 3 (1ª oportunidad)'],
+    ['2027-05-29', '2027-05-29', 'otros', 'Fin de curso de posgrado y curso propedéutico'],
+    ['2027-05-31', '2027-05-31', 'calificaciones', 'Límite para entregar calificaciones del parcial 3'],
+    ['2027-06-04', '2027-06-04', 'calificaciones', 'Entrega y captura de calificaciones finales'],
+    ['2027-06-01', '2027-06-04', 'segunda', 'Evaluación de segunda oportunidad'],
+    ['2027-06-05', '2027-06-05', 'otros', 'Curso propedéutico'],
+    ['2027-06-12', '2027-06-12', 'otros', 'Curso propedéutico'],
+    ['2027-06-14', '2027-06-14', 'clases', 'Inicio de cursos de verano'],
+    ['2027-06-16', '2027-06-16', 'otros', 'Inicio de estancias docentes'],
+    ['2027-06-17', '2027-06-18', 'otros', 'Examen de admisión'],
+    ['2027-07-16', '2027-07-16', 'clases', 'Fin de cursos de verano'],
+    ['2027-07-19', '2027-07-23', 'vacaciones', 'Periodo vacacional'],
+    ['2027-07-26', '2027-07-30', 'vacaciones', 'Periodo vacacional']
+  ]
+};
+const TIPOS_FECHA = {
+  clases: ['Inicio y fin de cursos', 1], evaluacion: ['Evaluación parcial', 4], segunda: ['Segunda oportunidad', 3],
+  calificaciones: ['Entrega de calificaciones', 5], reinscripcion: ['Reinscripciones', 6],
+  asueto: ['Sin clases (asueto o vacaciones)', 8], vacaciones: ['Sin clases (asueto o vacaciones)', 8], otros: ['Otros', 2]
+};
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+const dosCifras = (n) => String(n).padStart(2, '0');
+const isoDe = (d) => `${d.getFullYear()}-${dosCifras(d.getMonth() + 1)}-${dosCifras(d.getDate())}`;
+const deIso = (s) => { const [a, m, d] = s.split('-').map(Number); return new Date(a, m - 1, d); };
+const hoyIso = () => isoDe(new Date());
+const sumarDias = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+/** Días naturales entre dos fechas ISO (a prueba de cambios de horario). */
+const diasEntre = (a, b) => Math.round((deIso(b) - deIso(a)) / 86400000);
+/** "del 3 al 9 de noviembre", "del 29 de marzo al 3 de abril", "el 5 de mayo". */
+function rangoTexto(desde, hasta) {
+  const a = deIso(desde);
+  const b = deIso(hasta);
+  const fin = `${b.getDate()} de ${MESES[b.getMonth()]}`;
+  if (desde === hasta) return `el ${fin}`;
+  return `del ${a.getDate()}${a.getMonth() === b.getMonth() ? '' : ` de ${MESES[a.getMonth()]}`} al ${fin}`;
+}
+function faltanTexto(desde, hasta) {
+  const n = diasEntre(hoyIso(), desde);
+  if (n > 1) return `en ${n} días`;
+  if (n === 1) return 'mañana';
+  if (n === 0) return 'hoy';
+  return hoyIso() <= hasta ? 'en curso' : 'ya pasó';
+}
+const calendarioVisible = () => hoyIso() >= CALENDARIO.visibleDesde && hoyIso() <= CALENDARIO.visibleHasta;
+/** Asueto o vacaciones en esa fecha (o null). */
+const diaInhabil = (iso) => CALENDARIO.eventos.find((e) => (e[2] === 'asueto' || e[2] === 'vacaciones') && iso >= e[0] && iso <= e[1]) || null;
+const proximosEventos = (n) => CALENDARIO.eventos.filter((e) => e[2] !== 'otros' && e[1] >= hoyIso())
+  .sort((a, b) => a[0].localeCompare(b[0])).slice(0, n);
+function tarjetasProximas(n) {
+  return el('div', { class: 'cm-cal-prox' }, proximosEventos(n).map((e) => el('div', { class: `cm-color-${TIPOS_FECHA[e[2]][1]}` }, [
+    el('strong', { text: e[3] }), el('span', { text: `${rangoTexto(e[0], e[1])} · ${faltanTexto(e[0], e[1])}` })
+  ])));
+}
+
+/** Ventana del calendario. Se crea en el shell la primera vez que se abre. */
+function crearCalendario() {
+  const hoy = hoyIso();
+  const semana = CALENDARIO.semanas.findIndex((s) => hoy >= s && hoy <= isoDe(sumarDias(deIso(s), 6)));
+  const meses = CALENDARIO.meses.map(([anio, mes]) => {
+    const dias = el('div', { class: 'cm-cal-dias' }, ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá'].map((d) => el('b', { text: d, 'aria-hidden': 'true' })));
+    const total = new Date(anio, mes + 1, 0).getDate();
+    for (let d = 1; d <= total; d++) {
+      const fecha = new Date(anio, mes, d);
+      const iso = isoDe(fecha);
+      const suyos = CALENDARIO.eventos.filter((e) => iso >= e[0] && iso <= e[1]);
+      const finde = fecha.getDay() === 0 || fecha.getDay() === 6;
+      const celda = el('span', {
+        class: [suyos.length ? `cm-marcado cm-color-${TIPOS_FECHA[suyos[0][2]][1]}` : '', finde && !suyos.length ? 'cm-finde' : '', iso === hoy ? 'cm-es-hoy' : ''].filter(Boolean).join(' '),
+        title: suyos.map((e) => e[3]).join('\n') || null, text: String(d)
+      });
+      if (d === 1) celda.style.gridColumn = String(fecha.getDay() + 1);
+      dias.append(celda);
+    }
+    const inicio = isoDe(new Date(anio, mes, 1));
+    const fin = isoDe(new Date(anio, mes, total));
+    const lista = CALENDARIO.eventos.filter((e) => e[0] <= fin && e[1] >= inicio).sort((a, b) => a[0].localeCompare(b[0]));
+    return el('section', { class: 'cm-cal-mes' }, [
+      el('h3', { text: `${enTitulo(MESES[mes])} ${anio}` }), dias,
+      el('ul', { class: 'cm-cal-lista' }, lista.map((e) => {
+        const a = deIso(e[0] < inicio ? inicio : e[0]).getDate();
+        const b = deIso(e[1] > fin ? fin : e[1]).getDate();
+        return el('li', { class: e[1] < hoy ? 'cm-paso' : null }, [
+          el('span', { class: `cm-color-${TIPOS_FECHA[e[2]][1]}`, text: a === b ? String(a) : `${a} - ${b}` }), el('div', { text: e[3] })
+        ]);
+      }))
+    ]);
+  });
+  return el('div', { class: 'modal fade', id: 'cmCalendario', tabindex: '-1', 'aria-labelledby': 'cmCalTitulo', 'aria-hidden': 'true' },
+    el('div', { class: 'modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-md-down' }, el('div', { class: 'modal-content' }, [
+      el('div', { class: 'modal-header' }, [
+        el('h2', { class: 'modal-title h5', id: 'cmCalTitulo' }, [ico('calendar3', 'me-2'), CALENDARIO.titulo]),
+        semana >= 0 ? el('span', { class: 'cm-etiqueta cm-etiqueta-primaria ms-3', text: `Semana ${semana + 1} de ${CALENDARIO.semanas.length}` }) : null,
+        el('button', { type: 'button', class: 'btn-close', 'data-bs-dismiss': 'modal', 'aria-label': 'Cerrar' })
+      ]),
+      el('div', { class: 'modal-body' }, [
+        tarjetasProximas(3),
+        el('ul', { class: 'cm-leyenda' }, Array.from(new Map(Object.values(TIPOS_FECHA))).map(([texto, color]) => el('li', {}, [el('i', { class: `cm-color-${color}` }), texto]))),
+        el('div', { class: 'cm-cal-meses' }, meses),
+        el('p', { class: 'small text-body-secondary mt-3 mb-0', text: 'Fechas tomadas del calendario oficial del instituto. Si publican un cambio, vale el calendario oficial.' })
+      ])
+    ])));
+}
+
+/* ==========================================================================
+   LECTURAS COMPARTIDAS (siempre del mismo portal y sólo en memoria)
+   ========================================================================== */
+const docDe = async (pagina) => new DOMParser().parseFromString(await traerHtml(new URL(pagina, location.href).href), 'text/html');
+
+/** Lee alu_detmaterias.asp: docente, horario, indicadores y fechas por materia. */
+function parsearDetalle(doc) {
+  const materias = [];
+  let m = null;
+  let modo = '';
+  let evaluacion = '';
+  const rango = (t) => {
+    const f = Array.from(String(t).matchAll(/(\d{1,2})\/(\d{1,2})\/(\d{4})/g)).map((x) => `${x[3]}-${dosCifras(x[2])}-${dosCifras(x[1])}`);
+    return f.length ? { desde: f[0], hasta: f[f.length - 1] } : null;
+  };
+  $$('tr', doc).forEach((tr) => {
+    const c = Array.from(tr.cells).map(textoDe);
+    const uno = normalizar(c[0]);
+    if (/^materia\s*:/.test(uno)) {
+      const p = (c[1] || '').match(/^(\S+)\s*-\s*(.+)$/);
+      m = { grupo: p ? p[1] : '', nombre: p ? p[2] : c[1] || '', docente: '', clases: [], parciales: [], fechas: [] };
+      materias.push(m);
+      modo = '';
+    } else if (!m) { /* todavía no empieza una materia */ }
+    else if (/^docente\s*:/.test(uno)) m.docente = c[1] || '';
+    else if (/^d.{1,2}a\/hora/.test(uno)) {
+      const re = /(Lu|Ma|Mi|Ju|Vi|S[aá])\w*\s*(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})\s*-\s*(\w+)/gi;
+      m.clases = Array.from((c[1] || '').matchAll(re)).map((x) => ({ dia: x[1], inicio: x[2], fin: x[3], salon: x[4] }));
+    } else if (/^evaluaci/.test(uno)) modo = /actividad/i.test(c[1]) ? 'fechas' : 'indicadores';
+    else if (modo === 'indicadores' && c.length >= 3 && /%/.test(c[c.length - 1])) {
+      if (c.length >= 4) { evaluacion = c[0]; m.parciales.push({ numero: evaluacion, indicadores: [] }); }
+      const [clave, nombre, peso] = c.slice(-3);
+      const p = m.parciales[m.parciales.length - 1];
+      if (p) p.indicadores.push({ clave, nombre, peso: numero(peso) });
+    } else if (modo === 'fechas' && c.length >= 4) {
+      m.fechas.push({ parcial: c[0], aplicar: /aplicar/i.test(c[1]), actividad: c[1], primera: rango(c[2]), segunda: rango(c[3]) });
+    }
+  });
+  return materias;
+}
+let detallePendiente = null;
+const leerDetalle = () => {
+  if (!detallePendiente) detallePendiente = docDe('alu_detmaterias.asp').then(parsearDetalle).catch((e) => { detallePendiente = null; throw e; });
+  return detallePendiente;
+};
+async function leerHorario() {
+  const pre = $$('pre', await docDe('alu_horariosemestre.asp')).find((p) => /Lunes/i.test(p.textContent));
+  if (!pre) throw new Error('El horario no tiene el formato esperado.');
+  return parsearHorario(pre.textContent);
+}
+/** Rangos de evaluación de todas las materias, sin repetir y en orden. */
+function rangosEvaluacion(detalle, oportunidad) {
+  const vistos = new Map();
+  detalle.forEach((m) => m.fechas.filter((f) => f.aplicar && f[oportunidad]).forEach((f) => {
+    const r = f[oportunidad];
+    const k = oportunidad === 'segunda' ? `${r.desde}${r.hasta}` : `${f.parcial}${r.desde}${r.hasta}`;
+    if (!vistos.has(k)) vistos.set(k, { parcial: f.parcial, ...r });
+  }));
+  return Array.from(vistos.values()).sort((a, b) => a.desde.localeCompare(b.desde));
+}
+
+/* ==========================================================================
+   INICIO: "Hoy" y meta de promedio
+   ========================================================================== */
+async function cargarHoy(zona) {
+  if (leerPref(PREF.resumenInicio, '1') !== '1') return;
+  let horario;
+  try { horario = await leerHorario(); } catch (e) { avisar('No se pudo leer el horario para "Hoy".', e); return; }
+  if (!horario.materias.some((m) => m.clases.length)) return;
+  const detalle = await leerDetalle().catch(() => []);
+  const nombres = new Map(detalle.map((m) => [m.grupo, m.nombre]));
+  const clases = horario.materias.flatMap((m, i) => m.clases.map((c) => ({ ...c, nombre: enTitulo(nombres.get(m.grupo) || m.nombre), color: (i % 8) + 1 })));
+  const primeras = rangosEvaluacion(detalle, 'primera');
+  const segundas = rangosEvaluacion(detalle, 'segunda');
+  const ultimo = (r) => r.reduce((a, x) => (x.hasta > a ? x.hasta : a), '');
+  const esDelCalendario = CALENDARIO.periodo.test(horario.periodo);
+
+  const pintar = () => {
+    const ahora = new Date();
+    const hoy = isoDe(ahora);
+    const min = ahora.getHours() * 60 + ahora.getMinutes();
+    const deDia = (f) => clases.filter((c) => c.dia === (f.getDay() + 6) % 7).sort((a, b) => a.inicio - b.inicio);
+    const inhabil = diaInhabil(hoy);
+    const lista = deDia(ahora);
+    const actual = lista.find((c) => min >= c.inicio && min < c.fin);
+    const siguiente = lista.find((c) => c.inicio > min);
+    const fin1 = ultimo(primeras);
+    const fin2 = ultimo(segundas);
+
+    let aviso = '';
+    let sinClases = false;
+    const acabaron = fin1 && hoy > fin1; // ya pasó la primera oportunidad: puede no haber clase
+    if (inhabil) { aviso = `${inhabil[3]}: hoy no hay clases.`; sinClases = true; }
+    else if (esDelCalendario && hoy < CALENDARIO.inicioClases) { aviso = `Las clases empiezan ${rangoTexto(CALENDARIO.inicioClases, CALENDARIO.inicioClases)} (${faltanTexto(CALENDARIO.inicioClases, CALENDARIO.inicioClases)}).`; sinClases = true; }
+    else if (fin2 && hoy > fin1 && hoy > fin2) { aviso = 'Ya terminaron las evaluaciones de este semestre. Tu próximo horario aparecerá aquí cuando el portal lo publique.'; sinClases = true; }
+    else if (fin1 && hoy > fin1) {
+      const s = segundas.find((x) => x.hasta >= hoy);
+      aviso = `La primera oportunidad terminó ${rangoTexto(fin1, fin1)}.${s ? ` Segunda oportunidad: ${rangoTexto(s.desde, s.hasta)}.` : ''} Confirma con tus docentes si habrá clase.`;
+    }
+
+    const partes = [];
+    if (aviso) partes.push(el('div', { class: 'cm-alerta cm-alerta-info' }, [ico('info-circle'), el('div', { text: aviso })]));
+    if (!sinClases) {
+      if (lista.length) {
+        partes.push(el('div', { class: 'cm-hoy-lista' }, lista.map((c) => el('div', { class: `cm-lista-clase cm-color-${c.color}${c.fin <= min ? ' cm-pasada' : ''}` }, [
+          el('div', { class: 'cm-lista-hora', text: `${aHora(c.inicio)} - ${aHora(c.fin)}` }),
+          el('div', {}, [el('strong', { text: c.nombre }), el('small', { text: c.salon })]),
+          c === actual && !acabaron ? el('span', { class: 'cm-etiqueta cm-etiqueta-ok', text: `En curso, termina en ${c.fin - min} min` }) : null,
+          c === siguiente && !acabaron ? el('span', { class: 'cm-etiqueta cm-etiqueta-primaria', text: c.inicio - min < 60 ? `Empieza en ${c.inicio - min} min` : 'Siguiente' }) : null
+        ]))));
+      }
+      if (!actual && !siguiente) {
+        let f = sumarDias(ahora, 1);
+        let n = 0;
+        while (n < 21 && (diaInhabil(isoDe(f)) || !deDia(f).length)) { f = sumarDias(f, 1); n++; }
+        const p = deDia(f)[0];
+        if (p && !(fin1 && isoDe(f) > fin1)) {
+          partes.push(el('p', { class: 'mb-0 mt-2' }, [lista.length ? 'Terminaste por hoy. ' : 'Hoy no tienes clases. ',
+            `La siguiente es ${p.nombre}, el ${DIAS[p.dia].toLowerCase()} ${f.getDate()} a las ${aHora(p.inicio)}${p.salon ? ` (${p.salon})` : ''}.`]));
+        } else if (!lista.length) partes.push(el('p', { class: 'mb-0', text: 'Hoy no tienes clases.' }));
+      }
+    }
+    const ev = primeras.find((x) => x.hasta >= hoy);
+    if (ev) {
+      partes.push(el('p', { class: 'cm-proxima-ev' }, [ico('pencil-square'),
+        `Evaluación del parcial ${ev.parcial}: ${rangoTexto(ev.desde, ev.hasta)} (${faltanTexto(ev.desde, ev.hasta)}).`]));
+    }
+    const titulo = `${DIAS[(ahora.getDay() + 6) % 7] || 'Domingo'} ${ahora.getDate()} de ${MESES[ahora.getMonth()]}`;
+    const bloques = [el('h2', { class: 'cm-seccion', text: 'Hoy' }), el('div', { class: 'cm-tarjeta cm-tarjeta-cuerpo' }, [
+      el('h3', { class: 'cm-tarjeta-titulo' }, [ico('calendar-check'), titulo]), ...partes
+    ])];
+    if (calendarioVisible() && proximosEventos(1).length) {
+      const api = apiShell();
+      bloques.push(el('h2', { class: 'cm-seccion', text: 'Próximas fechas' }), tarjetasProximas(3));
+      if (api && api.calendario) bloques.push(el('button', { type: 'button', class: 'btn btn-outline-primary btn-sm', onclick: () => api.calendario() }, [ico('calendar3', 'me-1'), 'Ver calendario escolar']));
+    }
+    zona.replaceChildren(...bloques);
+  };
+  pintar();
+  cadaCierto(pintar, 60000);
+}
+
+/** Promedio actual de las materias con créditos, con los parciales capturados. */
+function promedioDelSemestre(doc, conCreditos) {
+  const tabla = $$('table', doc).find((t) => $$('th', t).some((th) => normalizar(textoDe(th)).includes('clave del grupo')));
+  if (!tabla) return NaN;
+  const porGrupo = new Map();
+  tablaAMatriz(tabla).slice(filasDeDatos(tabla)).forEach((f) => {
+    if (!f || f.length < 7) return;
+    const grupo = textoDe(f[0]);
+    const valor = numero(textoDe(f[3]));
+    if (!conCreditos.has(grupo) || !(valor > 0)) return;
+    if (!porGrupo.has(grupo)) porGrupo.set(grupo, new Map());
+    porGrupo.get(grupo).set(textoDe(f[2]), valor);
+  });
+  const promedios = Array.from(porGrupo.values()).map((p) => Array.from(p.values()).reduce((a, b) => a + b, 0) / p.size);
+  return promedios.length ? promedios.reduce((a, b) => a + b, 0) / promedios.length : NaN;
+}
+/** Qué promedio hace falta en las materias actuales para llegar a la meta. */
+function necesarioParaMeta(meta, promedio, cursadas, actuales) {
+  return (meta * (cursadas + actuales) - promedio * cursadas) / actuales;
+}
+async function cargarMeta(zona, kardex) {
+  try {
+    const horario = await leerHorario();
+    const grupos = new Set(horario.materias.filter((m) => m.creditos > 0).map((m) => m.grupo));
+    const cursadas = kardex.materias.filter((m) => m.creditos > 0).length;
+    const ultimo = kardex.semestres[kardex.semestres.length - 1];
+    // Si el kárdex ya incluye este periodo, la meta ya no se puede mover
+    const yaContado = ultimo && normalizar(ultimo.periodo).replace(/\W/g, '') === normalizar(horario.periodo).replace(/\W/g, '');
+    if (!grupos.size || !cursadas || yaContado) return;
+    const prom = kardex.resumen.promedio;
+    const actual = await docDe('alu_califparcialesxind.asp').then((d) => promedioDelSemestre(d, grupos)).catch(() => NaN);
+    const maximo = (prom * cursadas + 100 * grupos.size) / (cursadas + grupos.size);
+    const guardada = numero(leerPref(PREF.meta, ''));
+    const control = el('input', { type: 'range', class: 'form-range', id: 'cmMeta', min: '70', max: '100', step: '0.5' });
+    control.value = String(Number.isFinite(guardada) ? guardada : Math.min(100, Math.ceil(prom)));
+    const salida = el('output', { for: 'cmMeta' });
+    const texto = el('p', { 'aria-live': 'polite' });
+    const pintar = () => {
+      const meta = numero(control.value);
+      const falta = necesarioParaMeta(meta, prom, cursadas, grupos.size);
+      salida.textContent = formatoNum(meta, 1);
+      if (falta > 100) texto.replaceChildren(el('strong', { text: 'Este semestre no alcanza. ' }), `Con 100 en todo, tu promedio general llegaría a ${formatoNum(maximo)}.`);
+      else if (falta <= 70) texto.replaceChildren(el('strong', { text: 'Meta segura. ' }), 'La alcanzas con aprobar todas tus materias de este semestre.');
+      else texto.replaceChildren('Necesitas promediar ', el('strong', { text: formatoNum(falta) }), ` en tus ${grupos.size} materias con créditos de este semestre.`);
+    };
+    control.addEventListener('input', () => { pintar(); guardarPref(PREF.meta, control.value); });
+    pintar();
+    const proyectado = Number.isFinite(actual) ? (prom * cursadas + actual * grupos.size) / (cursadas + grupos.size) : NaN;
+    zona.replaceChildren(el('h2', { class: 'cm-seccion', text: 'Meta de promedio' }), el('div', { class: 'cm-tarjeta cm-tarjeta-cuerpo cm-meta' }, [
+      el('div', {}, [el('label', { for: 'cmMeta', class: 'small text-body-secondary d-block', text: 'Promedio general que quieres' }), salida, control]),
+      el('div', {}, [texto, Number.isFinite(proyectado) ? el('p', { class: 'small text-body-secondary mt-2',
+        text: `Con los parciales capturados vas en ${formatoNum(actual)} este semestre. Si terminas así, tu promedio general quedaría en ${formatoNum(proyectado)}. Es una estimación.` }) : null])
+    ]));
+  } catch (e) { avisar('No se pudo calcular la meta de promedio.', e); }
+}
+
+/* ==========================================================================
+   HORARIO: exportar al calendario del celular (archivo .ics)
+   ========================================================================== */
+function horarioAIcs(datos, desde, hasta) {
+  const limpio = (s) => String(s || '').replace(/([\\;,])/g, '\\$1');
+  const fecha = (iso, min) => `${iso.replace(/-/g, '')}T${aHora(min).replace(':', '')}00`;
+  const sello = `${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`;
+  const l = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//CONECT Mod//Horario//ES', 'CALSCALE:GREGORIAN'];
+  datos.materias.forEach((m) => m.clases.forEach((c, i) => {
+    const fechas = [];
+    for (let f = deIso(desde); isoDe(f) <= hasta; f = sumarDias(f, 1)) if ((f.getDay() + 6) % 7 === c.dia) fechas.push(isoDe(f));
+    const habiles = fechas.filter((f) => !diaInhabil(f));
+    if (!habiles.length) return;
+    const sinClase = fechas.filter((f) => f > habiles[0] && diaInhabil(f));
+    l.push('BEGIN:VEVENT', `UID:${m.grupo}-${c.dia}-${i}-${habiles[0]}@conect-mod`, `DTSTAMP:${sello}`,
+      `DTSTART:${fecha(habiles[0], c.inicio)}`, `DTEND:${fecha(habiles[0], c.fin)}`, `RRULE:FREQ=WEEKLY;UNTIL=${fecha(hasta, 23 * 60 + 59)}`);
+    if (sinClase.length) l.push(`EXDATE:${sinClase.map((f) => fecha(f, c.inicio)).join(',')}`);
+    l.push(`SUMMARY:${limpio(enTitulo(m.nombre))}`, `LOCATION:${limpio(c.salon)}`, 'END:VEVENT');
+  }));
+  l.push('END:VCALENDAR');
+  return l.join('\r\n');
+}
+function botonExportarHorario(datos) {
+  if (EN_APP) return null; // la app de Android no puede guardar este archivo
+  const boton = el('button', { type: 'button', class: 'btn btn-outline-secondary btn-sm' }, [ico('calendar-plus', 'me-1'), 'Agregar a mi calendario']);
+  const decir = (tipo, titulo, mensaje) => {
+    const api = apiShell();
+    if (api) api.toast({ tipo, titulo, mensaje }); else window.alert(`${titulo}. ${mensaje}`);
+  };
+  boton.addEventListener('click', async () => {
+    const detalle = await leerDetalle().catch(() => []);
+    const esDelCalendario = CALENDARIO.periodo.test(datos.periodo);
+    const hasta = esDelCalendario ? CALENDARIO.finClases : rangosEvaluacion(detalle, 'primera').reduce((a, x) => (x.hasta > a ? x.hasta : a), '');
+    const hoy = hoyIso();
+    if (!hasta) { decir('aviso', 'No se pudo exportar', 'El portal no publicó las fechas de este semestre.'); return; }
+    if (hasta < hoy) { decir('aviso', 'Este horario ya terminó', `Las clases acabaron ${rangoTexto(hasta, hasta)}. Podrás exportar el siguiente cuando aparezca en el portal.`); return; }
+    const desde = esDelCalendario && CALENDARIO.inicioClases > hoy ? CALENDARIO.inicioClases : hoy;
+    const a = el('a', { href: `data:text/calendar;charset=utf-8,${encodeURIComponent(horarioAIcs(datos, desde, hasta))}`, download: `horario-${datos.periodo || 'conect'}.ics` });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    decir('exito', 'Horario descargado', 'Abre el archivo .ics para agregarlo a Google Calendar, iPhone u Outlook.');
+  });
+  return boton;
+}
+/** Cambia los nombres recortados del horario por los completos. */
+function completarNombres(datos, vista) {
+  leerDetalle().then((detalle) => {
+    const nombres = new Map(detalle.map((d) => [d.grupo, d]));
+    datos.materias.forEach((m) => {
+      const d = nombres.get(m.grupo);
+      if (!d || !d.nombre) return;
+      const antes = m.nombre;
+      m.nombre = d.nombre;
+      if (d.docente) m.docente = d.docente;
+      $$(`[data-materia="${m.grupo}"]`, vista).forEach((n) => {
+        const fuerte = $('strong', n);
+        if (fuerte) fuerte.textContent = enTitulo(m.nombre);
+        if (n.title) n.title = n.title.replace(antes, enTitulo(m.nombre));
+        const celda = $('.cm-td-titulo', n);
+        if (celda) celda.lastChild.textContent = enTitulo(m.nombre);
+        const docente = $('[data-label="Docente"]', n);
+        if (docente) docente.textContent = enTitulo(m.docente);
+      });
+    });
+    const nota = $('.cm-nota-recorte', vista);
+    if (nota) nota.lastChild.textContent = 'Para descargar el temario de una materia usa "Ver formato original".';
+  }).catch((e) => avisar('No se pudieron completar los nombres de las materias.', e));
+}
+
+/* ==========================================================================
+   PÁGINAS SECUNDARIAS
+   Si la página no trae lo que se espera, se usa el estilo genérico.
+   ========================================================================== */
+/** Muestra sólo la vista del mod; lo original queda oculto pero utilizable. */
+function soloMod(vista) {
+  insertar(vista, document.body, 'afterbegin');
+  agregarClases(document.body, 'cm-solo-mod');
+  marcarMejorada();
+  animarContadores(vista);
+  animarEntrada(vista.children);
+}
+/** Lee renglones "Etiqueta: valor" que vienen juntos en una celda. */
+function paresDe(tabla) {
+  const r = {};
+  if (tabla) $$('td', tabla).forEach((td) => { const m = textoDe(td).match(/^([^:]+):\s*(.*)$/); if (m) r[normalizar(m[1])] = m[2]; });
+  return r;
+}
+function barra(valor, total, etiqueta) {
+  const pct = total > 0 ? Math.max(0, Math.min(100, valor / total * 100)) : 0;
+  return el('div', { class: 'progress', role: 'progressbar', 'aria-label': etiqueta, 'aria-valuenow': String(Math.round(pct)), 'aria-valuemin': '0', 'aria-valuemax': '100' },
+    el('div', { class: 'progress-bar', style: { width: `${pct}%` } }));
+}
+
+/* --- alu_detmaterias.asp --- */
+function moduloDetalle() {
+  const materias = parsearDetalle(document).filter((m) => m.parciales.length);
+  if (!materias.length) { moduloGenerico(); return; }
+  prepararContenido();
+  const hoy = hoyIso();
+  const firma = (p) => p.indicadores.map((i) => `${i.clave}|${i.peso}`).join();
+  const colores = new Map();
+  const pesos = (p) => el('div', { class: 'cm-pesos', role: 'img', 'aria-label': p.indicadores.map((i) => `${enTitulo(i.nombre)} ${i.peso} %`).join(', ') },
+    p.indicadores.map((i) => {
+      if (!colores.has(i.nombre)) colores.set(i.nombre, (colores.size % 8) + 1);
+      return el('span', { class: `cm-color-${colores.get(i.nombre)}`, style: { flex: `${i.peso || 1} 1 0` }, title: `${enTitulo(i.nombre)}: ${i.peso} %`, text: `${i.peso} %` });
+    }));
+  const corta = (r) => {
+    if (!r) return '-';
+    const f = (iso) => { const d = deIso(iso); return `${d.getDate()} ${MESES[d.getMonth()].slice(0, 3)}`; };
+    return `${f(r.desde)} - ${f(r.hasta)}`;
+  };
+  const tarjeta = (m) => {
+    const iguales = m.parciales.every((p) => firma(p) === firma(m.parciales[0]));
+    const bloques = iguales
+      ? [el('div', { class: 'small fw-semibold', text: m.parciales.length > 1 ? `Cómo se evalúa (igual en los ${m.parciales.length} parciales)` : 'Cómo se evalúa' }), pesos(m.parciales[0])]
+      : m.parciales.flatMap((p) => [el('div', { class: 'small fw-semibold', text: `Parcial ${p.numero}` }), pesos(p)]);
+    const nombres = Array.from(new Set(m.parciales.flatMap((p) => p.indicadores.map((i) => i.nombre))));
+    const aplicar = m.fechas.filter((f) => f.aplicar);
+    const proxima = aplicar.find((f) => f.primera && f.primera.hasta >= hoy);
+    return el('div', { class: 'col-lg-6' }, el('article', { class: 'cm-tarjeta cm-tarjeta-cuerpo h-100' }, [
+      el('h2', { class: 'h6 fw-bold mb-0', text: enTitulo(m.nombre) }),
+      el('div', { class: 'small text-body-secondary', text: [m.grupo ? `Grupo ${m.grupo}` : '', enTitulo(m.docente)].filter(Boolean).join(' · ') }),
+      el('div', { class: 'cm-chips' }, m.clases.map((c) => el('span', { class: 'cm-etiqueta' }, [ico('clock'), `${c.dia} ${c.inicio} - ${c.fin} · ${c.salon}`]))),
+      ...bloques,
+      el('ul', { class: 'cm-leyenda' }, nombres.map((n) => el('li', {}, [el('i', { class: `cm-color-${colores.get(n)}` }), enTitulo(n)]))),
+      aplicar.length ? el('table', { class: 'cm-fechas' }, [
+        el('thead', {}, el('tr', {}, ['Evaluación', '1ª oportunidad', '2ª oportunidad'].map((t) => el('th', { scope: 'col', text: t })))),
+        el('tbody', {}, aplicar.map((f) => el('tr', { class: f === proxima ? 'cm-proxima' : null }, [
+          el('td', { text: `Parcial ${f.parcial}` }), el('td', { text: corta(f.primera) }), el('td', { text: corta(f.segunda) })
+        ])))
+      ]) : null
+    ]));
+  };
+  soloMod(el('section', { class: 'cm-pagina' }, [
+    cabeceraPagina({ titulo: 'Detalle de mis materias', subtitulo: `${materias.length} materias en el semestre actual`, acciones: [botonImprimir()] }),
+    cabeceraImpresion('Detalle de mis materias'),
+    el('div', { class: 'row g-3' }, materias.map(tarjeta))
+  ]));
+}
+
+/* --- alu_serv_social.asp --- */
+function moduloServicio() {
+  const tabla = $('#tb_requisitos');
+  const requisitos = tabla ? Array.from(tabla.tBodies).flatMap((b) => Array.from(b.rows)).filter((r) => r.cells.length >= 4).map((r) => ({
+    nombre: textoDe(r.cells[0]).replace(/^Creditos$/i, 'Créditos'), pide: textoDe(r.cells[1]), tengo: textoDe(r.cells[2]),
+    listo: !!$('.text-success, .bi-check-circle-fill', r.cells[3])
+  })) : [];
+  if (!requisitos.length) { moduloGenerico(); return; }
+  prepararContenido();
+  const faltan = requisitos.filter((r) => !r.listo).length;
+  const datos = paresDe($('#tb-datos'));
+  const horas = numero(datos['total hrs aprobadas']);
+  const horasPide = numero(datos['total hrs requeridas']);
+  const vista = el('section', { class: 'cm-pagina' }, [
+    cabeceraPagina({ titulo: 'Servicio social', subtitulo: faltan ? `Te ${faltan === 1 ? 'falta 1 requisito' : `faltan ${faltan} requisitos`} para elegir un proyecto` : 'Ya cumples los requisitos para elegir un proyecto' }),
+    el('div', { class: 'cm-tarjeta cm-tarjeta-cuerpo mb-3' }, requisitos.map((r) => {
+      const pide = numero(r.pide);
+      const tengo = numero(r.tengo);
+      const esNumero = Number.isFinite(pide) && Number.isFinite(tengo);
+      const resta = pide - tengo;
+      return el('div', { class: 'cm-requisito' }, [
+        ico(r.listo ? 'check-circle-fill' : 'circle', r.listo ? 'cm-sube' : 'text-body-secondary'),
+        el('div', { class: 'flex-grow-1' }, [
+          el('strong', { text: r.nombre }),
+          el('div', { class: 'text-body-secondary', text: esNumero
+            ? `${r.tengo} de ${r.pide}${resta > 0 ? `, te falta${resta === 1 ? '' : 'n'} ${formatoNum(resta)}` : ''}`
+            : (r.listo ? 'Cumplido' : `Se pide: ${r.pide}. Tienes: ${r.tengo}`) }),
+          esNumero ? barra(tengo, pide, r.nombre) : null
+        ])
+      ]);
+    })),
+    Number.isFinite(horas) && horasPide > 0 ? el('div', { class: 'cm-tarjeta cm-tarjeta-cuerpo mb-3' }, [
+      el('h2', { class: 'cm-tarjeta-titulo' }, [ico('clock-history'), 'Horas de servicio']),
+      el('div', { text: `${formatoNum(horas)} de ${formatoNum(horasPide)} horas aprobadas` }), el('div', { class: 'cm-requisito border-0 pt-0' }, el('div', { class: 'flex-grow-1' }, barra(horas, horasPide, 'Horas aprobadas')))
+    ]) : null
+  ]);
+  // Si la página trae algo más (por ejemplo, la lista de proyectos) se conserva
+  const cont = tabla.closest('.container');
+  const extra = cont && Array.from(cont.children).some((n) => n !== tabla && !n.contains(tabla) && !/^(H2|P|BR|HR|SCRIPT)$/.test(n.tagName));
+  if (!extra) { soloMod(vista); return; }
+  insertar(vista, document.body, 'afterbegin');
+  [tabla, $('#sidebar'), $('.header')].forEach(ocultar);
+  $$('table', cont).filter((t) => t !== tabla).filter(esTablaDeDatos).forEach((t) => estilizarTablaOriginal(t));
+  marcarMejorada();
+}
+
+/* --- alu_puntos_dh.asp --- */
+function moduloDesarrollo() {
+  const datos = paresDe($('#tb-datos'));
+  const pide = numero(datos['puntos dh requeridos']);
+  const tengo = numero(datos['puntos dh aprobados']);
+  if (!(pide > 0) || !Number.isFinite(tengo)) { moduloGenerico(); return; }
+  prepararContenido();
+  const pct = Math.min(100, tengo / pide * 100);
+  const resta = Math.max(0, pide - tengo);
+  const largo = 2 * Math.PI * 50;
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 120 120');
+  svg.setAttribute('aria-hidden', 'true');
+  [['cm-pista', largo], ['cm-avance', largo * pct / 100]].forEach(([clase, trazo]) => {
+    const c = document.createElementNS(NS, 'circle');
+    Object.entries({ class: clase, cx: 60, cy: 60, r: 50, 'stroke-dasharray': `${trazo} ${largo}` }).forEach(([k, v]) => c.setAttribute(k, String(v)));
+    svg.append(c);
+  });
+  const vista = el('section', { class: 'cm-pagina' }, [
+    cabeceraPagina({ titulo: 'Desarrollo humano', subtitulo: 'Puntos acumulados para tu carrera' }),
+    el('div', { class: 'cm-tarjeta cm-tarjeta-cuerpo d-flex flex-wrap align-items-center gap-4' }, [
+      el('div', { class: 'cm-anillo' }, [svg, el('div', {}, [el('strong', { class: 'cm-num', text: formatoNum(tengo) }), el('span', { class: 'small text-body-secondary', text: `de ${formatoNum(pide)} puntos` })])]),
+      el('div', {}, [
+        el('p', { class: 'cm-grande', text: resta ? `Te faltan ${formatoNum(resta)} puntos` : 'Ya completaste tus puntos' }),
+        el('p', { class: 'text-body-secondary mb-0', text: `Llevas ${formatoNum(pct)} % de lo requerido.` })
+      ])
+    ])
+  ]);
+  soloMod(vista);
+}
+
+/* --- alu_reins_fecha.asp --- */
+function moduloReinscripcion() {
+  const filas = {};
+  const nodos = {};
+  $$('tr').forEach((tr) => {
+    if (tr.cells.length !== 2) return;
+    const k = normalizar(textoDe(tr.cells[0])).replace(/\s*:$/, '');
+    filas[k] = textoDe(tr.cells[1]);
+    nodos[k] = tr.cells[1];
+  });
+  const textoFecha = filas['fecha reinscripcion'];
+  if (textoFecha === undefined) { moduloGenerico(); return; }
+  prepararContenido();
+  const p = normalizar(textoFecha).match(/(\d{1,2}) de ([a-z]+) de (\d{4})/);
+  const mes = p ? MESES.indexOf(p[2]) : -1;
+  const iso = mes >= 0 ? isoDe(new Date(+p[3], mes, +p[1])) : '';
+  const pasada = iso && iso < hoyIso();
+  const siguiente = CALENDARIO.eventos.find((e) => e[2] === 'reinscripcion' && e[1] >= hoyIso());
+  const hora = filas['hora reinscripcion'] || '';
+  const estado = (bien, titulo, detalle) => el('div', { class: 'cm-requisito' }, [
+    ico(bien ? 'check-circle-fill' : 'exclamation-triangle-fill', bien ? 'cm-sube' : 'cm-baja'),
+    el('div', {}, [el('strong', { text: titulo }), el('div', { class: 'text-body-secondary', text: detalle })])
+  ]);
+  const esNo = (v) => /^no\b/i.test(v || '');
+  const liga = nodos['referencia bancaria'] ? $('a', nodos['referencia bancaria']) : null;
+  const notas = $$('body li, body ul').length ? Array.from(new Set($$('body li').map(textoDe))).filter(Boolean) : [];
+  soloMod(el('section', { class: 'cm-pagina' }, [
+    cabeceraPagina({ titulo: 'Mi reinscripción', acciones: [botonImprimir()] }),
+    el('div', { class: 'row g-3' }, [
+      el('div', { class: 'col-lg-6' }, el('div', { class: 'cm-tarjeta cm-tarjeta-cuerpo h-100' }, [
+        el('h2', { class: 'cm-tarjeta-titulo' }, [ico('calendar-event'), pasada ? 'Tu última fecha' : 'Tu fecha']),
+        el('p', { class: 'cm-grande', text: textoFecha ? `${textoFecha.charAt(0).toUpperCase()}${textoFecha.slice(1)}` : 'Sin fecha asignada' }),
+        hora ? el('p', { class: 'mb-2', text: `A las ${hora}` }) : null,
+        iso && !pasada ? el('span', { class: 'cm-etiqueta cm-etiqueta-primaria', text: diasEntre(hoyIso(), iso) === 0 ? 'Es hoy' : `Faltan ${diasEntre(hoyIso(), iso)} días` }) : null,
+        pasada ? el('p', { class: 'text-body-secondary mb-0', text: `Esta fecha ya pasó.${siguiente ? ` Según el calendario escolar, las próximas reinscripciones son ${rangoTexto(siguiente[0], siguiente[1])}; tu día y hora aparecerán aquí cuando los asignen.` : ''}` }) : null
+      ])),
+      el('div', { class: 'col-lg-6' }, el('div', { class: 'cm-tarjeta cm-tarjeta-cuerpo h-100' }, [
+        estado(esNo(filas['adeuda material']), 'Adeudos', filas['descripcion del adeudo'] || filas['adeuda material'] || 'Sin información'),
+        estado(esNo(filas['bloqueado por pago']), 'Pago', esNo(filas['bloqueado por pago']) ? 'No estás bloqueado por pago' : `Bloqueado por pago: ${filas['bloqueado por pago'] || 'sin información'}`),
+        liga ? el('button', { type: 'button', class: 'btn btn-primary btn-sm mt-2', onclick: () => liga.click() }, [ico('receipt', 'me-1'), 'Generar referencia de pago']) : null
+      ]))
+    ]),
+    notas.length ? el('h2', { class: 'cm-seccion', text: 'Notas importantes' }) : null,
+    notas.length ? el('ul', {}, notas.map((t) => el('li', { class: 'mb-2', text: t }))) : null
+  ]));
+}
+
+/* --- alu_reins_monitor.asp --- */
+function moduloMonitoreo() {
+  const carreras = $$('a').filter((a) => /Plan\s*-/i.test(textoDe(a)));
+  const enviar = $('#submit1');
+  if (!carreras.length) { moduloGenerico(); return; }
+  prepararContenido();
+  const botones = carreras.map((a) => {
+    const m = textoDe(a).match(/^(.*?)\s*Plan\s*-\s*\(?([^)]*)\)?/i);
+    const nombre = m ? m[1] : textoDe(a);
+    return el('button', { type: 'button', class: 'cm-carrera', dataset: { busca: normalizar(textoDe(a)), nombre: normalizar(nombre) }, onclick: () => a.click() },
+      [el('div', {}, [el('span', { text: enTitulo(nombre) }), el('small', { text: m ? `Plan ${m[2]}` : '' })]), ico('chevron-right')]);
+  });
+  const lista = el('div', { class: 'cm-tarjeta overflow-hidden' }, botones);
+  const vacio = el('p', { class: 'text-body-secondary', hidden: true, text: 'No hay carreras con ese nombre.' });
+  const buscador = el('input', { type: 'search', class: 'form-control', id: 'cmBuscaCarrera', placeholder: 'Por ejemplo: industrial o IINF-2010', autocomplete: 'off' });
+  buscador.addEventListener('input', () => {
+    const q = normalizar(buscador.value);
+    botones.forEach((b) => { b.classList.toggle('cm-oculto', !b.dataset.busca.includes(q)); });
+    vacio.hidden = botones.some((b) => !b.classList.contains('cm-oculto'));
+  });
+  soloMod(el('section', { class: 'cm-pagina' }, [
+    cabeceraPagina({ titulo: 'Monitoreo de grupos', subtitulo: 'Consulta los grupos ofertados y los lugares disponibles antes y durante las reinscripciones' }),
+    enviar ? el('div', { class: 'cm-tarjeta cm-tarjeta-cuerpo mb-3 d-flex flex-wrap align-items-center justify-content-between gap-3' }, [
+      el('div', {}, [el('strong', { text: 'Grupos que puedes llevar' }), el('div', { class: 'text-body-secondary', text: 'Sólo los que podrías agregar a tu carga académica.' })]),
+      el('button', { type: 'button', class: 'btn btn-primary', onclick: () => enviar.click() }, 'Ver mis grupos')
+    ]) : null,
+    el('h2', { class: 'cm-seccion', text: 'Grupos por carrera' }),
+    el('label', { class: 'form-label small', for: 'cmBuscaCarrera', text: 'Buscar carrera o plan' }),
+    el('div', { class: 'mb-3' }, buscador), vacio, lista
+  ]));
+  // La carrera del alumno va primero
+  docDe('alu_home.asp?tipo=alu').then((doc) => {
+    const td = $$('td', doc).find((x) => /^carrera\s*:/.test(normalizar(textoDe(x))) && $('label', x));
+    const mia = td ? normalizar(textoDe($('label', td))) : '';
+    if (!mia) return;
+    botones.filter((b) => b.dataset.nombre === mia).reverse().forEach((b) => {
+      b.classList.add('cm-mia');
+      b.lastChild.before(el('span', { class: 'cm-etiqueta cm-etiqueta-primaria ms-auto', text: 'Tu carrera' }));
+      b.lastChild.classList.add('ms-0');
+      lista.prepend(b);
+    });
+  }).catch((e) => avisar('No se pudo identificar la carrera.', e));
+}
+
+/* --- alu_cambiapwd.asp --- */
+function moduloClave() {
+  moduloGenerico();
+  ['old', 'new', 'conf'].forEach((id) => {
+    const campo = document.getElementById(id);
+    if (!campo || campo.tagName !== 'INPUT') return;
+    fijarAtributo(campo, 'type', 'password');
+    fijarAtributo(campo, 'autocomplete', id === 'old' ? 'current-password' : 'new-password');
+    envolver(campo, { class: 'cm-pwd' });
+    const ver = el('button', { type: 'button', 'aria-label': 'Mostrar contraseña', 'aria-pressed': 'false' }, ico('eye'));
+    ver.addEventListener('click', () => {
+      const mostrar = campo.type === 'password';
+      campo.type = mostrar ? 'text' : 'password';
+      ver.replaceChildren(ico(mostrar ? 'eye-slash' : 'eye'));
+      ver.setAttribute('aria-pressed', String(mostrar));
+    });
+    insertar(ver, campo, 'afterend');
+  });
+}
+
+/* ==========================================================================
    ARRANQUE: decide qué módulo aplicar en este documento
    ========================================================================== */
 function elegirModulo() {
@@ -4485,6 +5414,12 @@ function elegirModulo() {
     case 'alu_horariosemestre.asp': return { nombre: 'horario', fn: moduloHorario };
     case 'alu_califparcialesxind.asp': return { nombre: 'parciales', fn: moduloParciales };
     case 'alu_calfinales_modtrad.asp': return { nombre: 'finales', fn: moduloFinales };
+    case 'alu_detmaterias.asp': return { nombre: 'detalle', fn: moduloDetalle };
+    case 'alu_serv_social.asp': return { nombre: 'servicio', fn: moduloServicio };
+    case 'alu_puntos_dh.asp': return { nombre: 'desarrollo', fn: moduloDesarrollo };
+    case 'alu_reins_fecha.asp': return { nombre: 'reinscripcion', fn: moduloReinscripcion };
+    case 'alu_reins_monitor.asp': return { nombre: 'monitoreo', fn: moduloMonitoreo };
+    case 'alu_cambiapwd.asp': return { nombre: 'clave', fn: moduloClave };
     default:
       // Cualquier otra página del portal recibe el estilo genérico
       return document.body ? { nombre: 'generico', fn: moduloGenerico } : null;
